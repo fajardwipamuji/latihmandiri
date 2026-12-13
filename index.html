@@ -1,0 +1,2600 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latihan Kemandirian Kelas 6 — PKBM Tunas Ilmu</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FAF8F3',
+            creamDark: '#F2EFE6',
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(15, 118, 110, 0.12)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #FAF8F3;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.09) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(245, 158, 11, 0.09) 0px, transparent 50%);
+      color: #1E293B;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F1F5F9; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    #signature-canvas { touch-action: none; }
+
+    @media print {
+      body { background: #FFFFFF !important; background-image: none !important; color: #000000 !important; }
+      .no-print { display: none !important; }
+      #detail-modal {
+        position: static !important;
+        background: transparent !important;
+        overflow: visible !important;
+        display: block !important;
+        padding: 0 !important;
+      }
+      #detail-modal-content {
+        max-height: none !important;
+        overflow: visible !important;
+        box-shadow: none !important;
+        border: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        border-radius: 0 !important;
+      }
+      #print-area { padding: 0 !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-200 selection:text-emerald-900">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="no-print sticky top-0 z-40 glass border-b border-emerald-900/10 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand -->
+      <button onclick="navigateTo('landing')" class="flex items-center gap-3 text-left group focus:outline-none">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-600 via-teal-600 to-emerald-800 text-white flex items-center justify-center shadow-md group-hover:scale-105 group-hover:rotate-3 transition-all duration-200">
+          <svg class="w-6 h-6 text-amber-300 drop-shadow" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800">PKBM Tunas Ilmu</span>
+          </div>
+          <h1 class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight leading-tight mt-0.5">Latihan Kemandirian Kelas 6</h1>
+          <div class="flex items-center gap-1.5 mt-0.5">
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+            <p class="text-[11px] sm:text-xs text-emerald-800 font-semibold" id="header-periode-text">18 Des 2026 – 3 Jan 2027</p>
+          </div>
+        </div>
+      </button>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <button onclick="openConnectionModal()" id="conn-status-badge" title="Pengaturan Koneksi Google Sheets" class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full bg-amber-50 text-amber-800 border border-amber-300 hover:brightness-95 transition active:scale-95">
+          <span class="w-2 h-2 rounded-full bg-amber-500" id="conn-dot"></span>
+          <span id="conn-text">Mode Lokal</span>
+          <span class="opacity-70 text-[10px]">⚙</span>
+        </button>
+
+        <button onclick="syncAllData(true)" title="Sinkronkan Data" class="p-2 rounded-xl text-xs font-bold bg-white text-emerald-800 hover:bg-emerald-50 border border-emerald-200 transition active:scale-95">
+          ↻
+        </button>
+
+        <button onclick="navigateTo('parent')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-50 text-emerald-800 hover:bg-emerald-100 border border-emerald-200/80 transition active:scale-95">
+          Orang Tua
+        </button>
+        <button onclick="navigateTo('tutor')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-teal-700 to-emerald-700 text-white hover:from-teal-800 hover:to-emerald-800 shadow-sm transition active:scale-95">
+          Tutor / Guru
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="no-print flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- 1. LANDING VIEW -->
+    <section id="view-landing" class="space-y-7 animate-fade-up">
+      <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-emerald-800 via-teal-800 to-emerald-950 p-6 sm:p-10 text-white shadow-xl border border-emerald-700/50">
+        <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-amber-400/20 blur-3xl pointer-events-none"></div>
+        <div class="absolute -left-16 -bottom-16 w-64 h-64 rounded-full bg-emerald-400/20 blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-2xl space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 bg-amber-400/20 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-extrabold text-amber-200 border border-amber-300/30">
+              PKBM Tunas Ilmu
+            </span>
+            <span class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-bold text-emerald-100 border border-white/20">
+              18 Desember 2026 – 3 Januari 2027
+            </span>
+            <span class="inline-flex items-center gap-1 bg-sky-400/20 px-3 py-1.5 rounded-full text-xs font-bold text-sky-200 border border-sky-300/30">
+              6A Ikhwan
+            </span>
+            <span class="inline-flex items-center gap-1 bg-rose-400/20 px-3 py-1.5 rounded-full text-xs font-bold text-rose-200 border border-rose-300/30">
+              6B Akhwat
+            </span>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-snug">
+            Bismillah, Latih <span class="text-amber-300">Kemandirian & Tanggung Jawab</span> Selama Liburan
+          </h2>
+          <p class="text-emerald-50/90 text-sm sm:text-base leading-relaxed">
+            Aplikasi pelaporan harian <strong>PKBM Tunas Ilmu</strong> untuk Orang Tua dan Tutor <strong>Kelas 6A (Ikhwan)</strong> & <strong>Kelas 6B (Akhwat)</strong>. Dilengkapi kompresi foto otomatis tanpa batas jumlah, watermark waktu & lokasi GPS, serta penyimpanan Google Sheets.
+          </p>
+        </div>
+
+        <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-4 mt-8">
+          <button onclick="navigateTo('parent')" class="group text-left bg-white text-slate-800 rounded-2xl p-6 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-200 border border-white/60">
+            <div class="flex items-center justify-between mb-4">
+              <div class="p-3 rounded-2xl bg-gradient-to-br from-emerald-100 to-teal-100 text-emerald-700 shadow-inner">
+                <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+                  <circle cx="9" cy="7" r="3.5"/>
+                  <path d="M2.5 19.5c0-3.2 2.9-5.5 6.5-5.5s6.5 2.3 6.5 5.5v.5h-13v-.5z"/>
+                  <circle cx="17" cy="8.5" r="2.5"/>
+                  <path d="M16.5 14c2.8.2 5 2 5 4.8v1.2h-4.5v-.5c0-2-.8-3.8-2.1-5 .5-.3 1-.5 1.6-.5z"/>
+                </svg>
+              </div>
+              <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 font-bold text-xs group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                Masuk <span class="group-hover:translate-x-0.5 transition-transform">→</span>
+              </span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">Menu Orang Tua / Wali</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+              Daftarkan murid (6A Ikhwan / 6B Akhwat), atur kesepakatan 2–3 tugas, lapor harian + upload banyak foto ber-watermark, dan isi tanda tangan digital.
+            </p>
+          </button>
+
+          <button onclick="navigateTo('tutor')" class="group text-left bg-emerald-950/65 backdrop-blur-md text-white rounded-2xl p-6 shadow-lg hover:bg-emerald-950/80 hover:-translate-y-1 transition-all duration-200 border border-white/20">
+            <div class="flex items-center justify-between mb-4">
+              <div class="p-3 rounded-2xl bg-amber-400/20 text-amber-300 border border-amber-300/20">
+                <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+                  <circle cx="12" cy="7.5" r="4"/>
+                  <path d="M4 20c0-3.8 3.6-6.5 8-6.5s8 2.7 8 6.5v1H4v-1z"/>
+                </svg>
+              </div>
+              <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-amber-400/20 text-amber-200 font-bold text-xs group-hover:bg-amber-400 group-hover:text-slate-900 transition-colors">
+                Masuk <span class="group-hover:translate-x-0.5 transition-transform">→</span>
+              </span>
+            </div>
+            <h3 class="text-lg font-extrabold">Menu Tutor / Guru</h3>
+            <p class="text-xs sm:text-sm text-emerald-100/90 mt-1.5 leading-relaxed">
+              Akses terpisah untuk <strong>Tutor Kelas 6A (Ikhwan)</strong> dan <strong>Tutor Kelas 6B (Akhwat)</strong>. Lengkap dengan rekap murid, pantauan harian, galeri, PDF, & CSV.
+            </p>
+          </button>
+        </div>
+      </div>
+
+      <!-- Legend Cards -->
+      <div class="glass rounded-3xl p-5 sm:p-6 border border-emerald-900/10 shadow-soft">
+        <div class="flex items-center gap-2.5 mb-4">
+          <span class="w-2.5 h-7 rounded-full bg-gradient-to-b from-emerald-500 to-amber-400"></span>
+          <h3 class="text-base font-extrabold text-slate-800">Keterangan Tanda Lembar Pantauan</h3>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-amber-50/90 border border-amber-200/80">
+            <div class="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center text-2xl shrink-0">🌟</div>
+            <div>
+              <p class="text-xs font-extrabold text-amber-900">Mandiri</p>
+              <p class="text-[11px] text-amber-800/90">Mengerjakan sendiri tanpa diingatkan</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-emerald-50/90 border border-emerald-200/80">
+            <div class="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center text-xl font-extrabold text-emerald-700 shrink-0">✓</div>
+            <div>
+              <p class="text-xs font-extrabold text-emerald-900">Diingatkan</p>
+              <p class="text-[11px] text-emerald-800/90">Mengerjakan setelah diingatkan</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-sky-50/90 border border-sky-200/80">
+            <div class="w-10 h-10 rounded-xl bg-sky-100 flex items-center justify-center text-lg font-extrabold text-sky-700 shrink-0">U</div>
+            <div>
+              <p class="text-xs font-extrabold text-sky-900">Berhalangan</p>
+              <p class="text-[11px] text-sky-800/90">Sakit atau alasan lain yang dimaklumi</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-rose-50/90 border border-rose-200/80">
+            <div class="w-10 h-10 rounded-xl bg-rose-100 flex items-center justify-center text-xl font-extrabold text-rose-700 shrink-0">–</div>
+            <div>
+              <p class="text-xs font-extrabold text-rose-900">Tidak Mengerjakan</p>
+              <p class="text-[11px] text-rose-800/90">Tidak mengerjakan tanpa alasan jelas</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PARENT AUTH VIEW -->
+    <section id="view-parent-auth" class="hidden max-w-lg mx-auto space-y-5 animate-fade-up">
+      <div class="glass rounded-3xl border border-emerald-900/10 shadow-sm overflow-hidden">
+        <button onclick="toggleGuideCard('auth')" class="w-full px-5 py-3.5 flex items-center justify-between bg-gradient-to-r from-emerald-50/90 to-amber-50/60 text-left">
+          <div class="flex items-center gap-2.5">
+            <span class="text-lg">📖</span>
+            <span class="text-xs sm:text-sm font-extrabold text-emerald-950">Baca Petunjuk Pelaksanaan Tugas Liburan</span>
+          </div>
+          <svg id="guide-chevron-auth" class="w-4 h-4 text-emerald-800 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div id="guide-content-auth" class="hidden p-4 text-xs text-slate-700 space-y-2.5 border-t border-emerald-100 bg-white/90">
+          <p class="font-bold text-emerald-900">Bismillah. Ayah dan Bunda yang dirahmati Allah,</p>
+          <p>Liburan kali ini (18 Des 2026 – 3 Jan 2027), murid melatih kemandirian dengan 2–3 pekerjaan rumah yang disepakati bersama orang tua.</p>
+          <p><strong>Tanda:</strong> 🌟 Mandiri | ✓ Diingatkan | U Berhalangan/Sakit | – Tidak mengerjakan | Kosong = Tidak ada jadwal.</p>
+        </div>
+      </div>
+
+      <div class="glass rounded-3xl p-6 sm:p-8 shadow-soft border border-emerald-900/10">
+        <div class="text-center mb-6">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-emerald-100 to-teal-100 text-emerald-700 flex items-center justify-center mb-3 shadow-inner">
+            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+              <circle cx="9" cy="7" r="3.5"/>
+              <path d="M2.5 19.5c0-3.2 2.9-5.5 6.5-5.5s6.5 2.3 6.5 5.5v.5h-13v-.5z"/>
+              <circle cx="17" cy="8.5" r="2.5"/>
+              <path d="M16.5 14c2.8.2 5 2 5 4.8v1.2h-4.5v-.5c0-2-.8-3.8-2.1-5 .5-.3 1-.5 1.6-.5z"/>
+            </svg>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">Akses Orang Tua / Wali</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">Masuk dengan akun murid atau daftarkan murid baru.</p>
+        </div>
+
+        <div class="grid grid-cols-2 bg-slate-100/90 p-1.5 rounded-2xl mb-6">
+          <button id="auth-tab-login" onclick="switchParentAuthTab('login')" class="py-2.5 text-sm font-bold rounded-xl bg-white text-emerald-800 shadow-sm transition">
+            Masuk Akun
+          </button>
+          <button id="auth-tab-register" onclick="switchParentAuthTab('register')" class="py-2.5 text-sm font-bold rounded-xl text-slate-500 hover:text-slate-800 transition">
+            Daftar Murid Baru
+          </button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="form-parent-login" onsubmit="handleParentLogin(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Filter Cepat Kelas</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" onclick="setLoginClassFilter('ALL')" id="lcf-ALL" class="py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow-sm transition">Semua</button>
+              <button type="button" onclick="setLoginClassFilter('6A')" id="lcf-6A" class="py-2 rounded-xl text-xs font-bold bg-white text-sky-800 border border-sky-200 hover:bg-sky-50 transition">6A Ikhwan</button>
+              <button type="button" onclick="setLoginClassFilter('6B')" id="lcf-6B" class="py-2 rounded-xl text-xs font-bold bg-white text-rose-800 border border-rose-200 hover:bg-rose-50 transition">6B Akhwat</button>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Pilih Murid Terdaftar</label>
+            <select id="login-account-select" onchange="onSelectLoginAccount()" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm font-medium focus:ring-2 focus:ring-emerald-500 outline-none transition">
+              <option value="">-- Pilih murid dari daftar --</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama Murid</label>
+            <input type="text" id="login-child-name" placeholder="Contoh: Ahmad Fauzan" required class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm focus:ring-2 focus:ring-emerald-500 outline-none transition" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">PIN 4 Digit</label>
+            <input type="password" id="login-pin" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" placeholder="••••" required class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm tracking-[0.4em] font-bold focus:ring-2 focus:ring-emerald-500 outline-none transition" />
+          </div>
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-sm shadow-md transition active:scale-[0.99]">
+            Masuk ke Dasbor Orang Tua
+          </button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="form-parent-register" onsubmit="handleParentRegister(event)" class="hidden space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Pilih Kelas Murid (Wajib)</label>
+            <input type="hidden" id="reg-kelas" value="6A" />
+            <div class="grid grid-cols-2 gap-3">
+              <button type="button" onclick="selectRegKelas('6A')" id="reg-card-6A" class="p-3.5 rounded-2xl border-2 border-sky-500 bg-sky-50 text-left transition shadow-sm">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="w-8 h-8 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                      <circle cx="12" cy="7.5" r="4"/>
+                      <path d="M4 20c0-3.8 3.6-6.5 8-6.5s8 2.7 8 6.5v1H4v-1z"/>
+                    </svg>
+                  </span>
+                  <span class="w-4 h-4 rounded-full bg-sky-600 text-white text-[10px] flex items-center justify-center font-bold" id="reg-check-6A">✓</span>
+                </div>
+                <p class="text-sm font-extrabold text-sky-900">Kelas 6A</p>
+                <p class="text-[11px] font-semibold text-sky-700">Ikhwan</p>
+              </button>
+              <button type="button" onclick="selectRegKelas('6B')" id="reg-card-6B" class="p-3.5 rounded-2xl border-2 border-slate-200 bg-white text-left transition hover:border-rose-300">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="w-8 h-8 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                      <circle cx="12" cy="7.5" r="4"/>
+                      <path d="M4 20c0-3.8 3.6-6.5 8-6.5s8 2.7 8 6.5v1H4v-1z"/>
+                    </svg>
+                  </span>
+                  <span class="w-4 h-4 rounded-full bg-slate-200 text-transparent text-[10px] flex items-center justify-center font-bold" id="reg-check-6B">✓</span>
+                </div>
+                <p class="text-sm font-extrabold text-rose-900">Kelas 6B</p>
+                <p class="text-[11px] font-semibold text-rose-700">Akhwat</p>
+              </button>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama Lengkap Murid</label>
+            <input type="text" id="reg-child-name" placeholder="Contoh: Aisyah Humaira" required class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm focus:ring-2 focus:ring-emerald-500 outline-none transition" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama Orang Tua / Wali</label>
+            <input type="text" id="reg-parent-name" placeholder="Contoh: Ibu Siti Aminah" required class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm focus:ring-2 focus:ring-emerald-500 outline-none transition" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Buat PIN Sederhana (4 Angka)</label>
+            <input type="password" id="reg-pin" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" placeholder="••••" required class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm tracking-[0.4em] font-bold focus:ring-2 focus:ring-emerald-500 outline-none transition" />
+          </div>
+          <button type="submit" id="btn-register-submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-sm shadow-md transition active:scale-[0.99]">
+            Daftar & Mulai Lapor
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 3. PARENT DASHBOARD VIEW -->
+    <section id="view-parent-app" class="hidden space-y-5 animate-fade-up">
+      <!-- Profile Bar -->
+      <div class="glass rounded-3xl p-4 sm:p-5 border border-emerald-900/10 shadow-soft flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 text-white font-extrabold text-xl flex items-center justify-center shadow-md" id="parent-avatar-initial">M</div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight" id="parent-header-child">Nama Murid</h2>
+              <span id="parent-header-kelas-badge"></span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">Orang Tua / Wali: <span class="font-bold text-emerald-700" id="parent-header-parent">-</span></p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="logoutParent()" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200/80 transition active:scale-95">
+            Keluar Akun
+          </button>
+        </div>
+      </div>
+
+      <!-- Collapsible Accordion: Petunjuk Pelaksanaan -->
+      <div class="glass rounded-3xl border border-emerald-900/10 shadow-sm overflow-hidden">
+        <button onclick="toggleGuideCard('app')" class="w-full px-5 py-4 flex items-center justify-between bg-gradient-to-r from-emerald-50/90 to-amber-50/50 hover:from-emerald-50 hover:to-amber-50 transition text-left">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-white shadow-sm flex items-center justify-center text-lg">📖</span>
+            <div>
+              <h3 class="text-sm font-extrabold text-emerald-950">Petunjuk Pelaksanaan & Keterangan Tanda</h3>
+              <p class="text-[11px] text-emerald-700 font-medium">Ketuk untuk membaca panduan lengkap Tugas Liburan Kelas 6</p>
+            </div>
+          </div>
+          <svg id="guide-chevron-app" class="w-5 h-5 text-emerald-800 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div id="guide-content-app" class="hidden p-5 space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed border-t border-emerald-100 bg-white/85">
+          <div class="bg-cream p-4 rounded-2xl border border-amber-200/70 space-y-2">
+            <p class="font-extrabold text-emerald-900">Bismillah. Ayah dan Bunda yang dirahmati Allah,</p>
+            <p>Liburan kali ini (18 Desember 2026 – 3 Januari 2027), murid memiliki tugas sederhana untuk melatih kemandirian dan tanggung jawab dalam kehidupan sehari-hari sebagai bekal penting saat melanjutkan pendidikan ke jenjang berikutnya.</p>
+          </div>
+          <ol class="list-decimal list-inside space-y-1.5 text-slate-700 font-medium">
+            <li>Orang tua dan murid sepakat memilih <strong>2–3 jenis pekerjaan</strong> yang akan dilakukan selama liburan.</li>
+            <li>Pilih pekerjaan yang sesuai dengan usia dan kemampuan murid.</li>
+            <li>Jenis pekerjaan tetap sama selama liburan agar murid terbiasa melakukannya.</li>
+            <li>Tentukan seberapa sering pekerjaan dilakukan (misal: setiap hari atau 3 kali sepekan).</li>
+            <li>Beri kesempatan murid mengerjakan sendiri; orang tua mendampingi tanpa mengambil alih.</li>
+            <li>Orang tua mengisi lembar pantauan harian dan melampirkan foto dokumentasi.</li>
+          </ol>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-1">
+              <p class="font-extrabold text-slate-900 mb-1">Keterangan Tanda:</p>
+              <p><strong>🌟</strong> = Mengerjakan sendiri tanpa diingatkan</p>
+              <p><strong>✓</strong> = Mengerjakan setelah diingatkan</p>
+              <p><strong>U</strong> = Berhalangan karena sakit atau alasan lain yang dimaklumi</p>
+              <p><strong>–</strong> = Tidak mengerjakan tanpa alasan yang jelas</p>
+              <p><strong>Kosong</strong> = Tidak ada jadwal pada hari tersebut</p>
+            </div>
+            <div class="bg-amber-50/70 p-3.5 rounded-2xl border border-amber-200 space-y-1 text-amber-950">
+              <p class="font-extrabold mb-1">Catatan Penting:</p>
+              <p>• Target disesuaikan kesepakatan awal (tidak harus 7 hari/pekan).</p>
+              <p>• Jika sedang bepergian atau sakit, silakan sesuaikan atau beri keterangan <strong>U</strong>.</p>
+              <p>• Fokus utama adalah membiasakan murid mandiri dan bertanggung jawab.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Parent Navigation Tabs -->
+      <div class="flex overflow-x-auto hide-scrollbar gap-2 pb-1">
+        <button onclick="switchParentTab('A')" id="ptab-A" class="shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition">1. Kesepakatan Tugas</button>
+        <button onclick="switchParentTab('B')" id="ptab-B" class="shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition">2. Lapor Harian & Foto</button>
+        <button onclick="switchParentTab('M')" id="ptab-M" class="shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition">3. Rekap 17 Hari & Galeri</button>
+        <button onclick="switchParentTab('C')" id="ptab-C" class="shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition">4. Catatan & TTD</button>
+      </div>
+
+      <!-- TAB A: KESEPAKATAN TUGAS -->
+      <div id="pcontent-A" class="glass rounded-3xl p-5 sm:p-6 border border-emerald-900/10 shadow-soft space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">A. Kesepakatan Tugas (2–3 Pekerjaan)</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Sesuaikan jenis pekerjaan & target pelaksanaan hasil diskusi bersama murid.</p>
+          </div>
+          <button type="button" onclick="toggleTask3Slot()" id="btn-toggle-task3" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition">
+            + Tambah Tugas 3
+          </button>
+        </div>
+
+        <div class="space-y-3">
+          <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Jenis Tugas 1 (Wajib)</label>
+              <input type="text" id="edit-tugas-1" placeholder="Merapikan tempat tidur" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Target Pelaksanaan 1</label>
+              <input type="text" id="edit-target-1" placeholder="Setiap pagi" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Jenis Tugas 2 (Wajib)</label>
+              <input type="text" id="edit-tugas-2" placeholder="Mencuci piring sendiri" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Target Pelaksanaan 2</label>
+              <input type="text" id="edit-target-2" placeholder="Setelah makan" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+            </div>
+          </div>
+
+          <div id="task3-card" class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold text-emerald-700">Tugas 3 (Opsional)</span>
+              <button type="button" onclick="clearAndHideTask3()" class="text-[11px] font-bold text-rose-600 hover:underline">Hapus Tugas 3</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Jenis Tugas 3</label>
+                <input type="text" id="edit-tugas-3" placeholder="Melipat pakaian sendiri" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Target Pelaksanaan 3</label>
+                <input type="text" id="edit-target-3" placeholder="3 kali sepekan" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-2 flex justify-end">
+          <button onclick="saveAgreedTasks()" id="btn-save-tasks" class="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-sm shadow-md transition active:scale-95">
+            Simpan Kesepakatan Tugas
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB B: PELAPORAN HARIAN & UPLOAD MULTI-FOTO -->
+      <div id="pcontent-B" class="hidden glass rounded-3xl p-5 sm:p-6 border border-emerald-900/10 shadow-soft space-y-6">
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">B. Pelaporan Harian</h3>
+              <p class="text-xs text-slate-500">Geser dan pilih tanggal laporan di bawah ini:</p>
+            </div>
+            <span id="selected-date-label" class="text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">18 Des 2026</span>
+          </div>
+          <div id="parent-date-pills" class="flex overflow-x-auto hide-scrollbar gap-2 py-1.5"></div>
+        </div>
+
+        <div id="daily-tasks-container" class="space-y-3"></div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Catatan Singkat Harian (Opsional)</label>
+          <input type="text" id="daily-note-input" placeholder="Contoh: Hari ini sangat semangat merapikan tempat tidur sendiri" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm focus:ring-2 focus:ring-emerald-500 outline-none transition" />
+        </div>
+
+        <div class="flex justify-end">
+          <button onclick="saveDailyReport()" id="btn-save-report" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-sm shadow-lg transition active:scale-95">
+            Simpan Status & Catatan Harian
+          </button>
+        </div>
+
+        <!-- UNLIMITED MULTI-PHOTO UPLOAD AREA -->
+        <div class="rounded-3xl p-4 sm:p-5 bg-gradient-to-br from-slate-50 to-emerald-50/40 border border-emerald-200/70 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+                <span class="text-lg">📸</span> Upload Foto Bukti (Tanpa Batas Jumlah)
+              </h4>
+              <p class="text-xs text-slate-500 mt-0.5">
+                Otomatis terkompres ringan (maks. 900px, JPEG 65%) & diberi watermark Nama Murid, Kelas, Tugas, Waktu WIB, & Lokasi GPS.
+              </p>
+            </div>
+            <span id="gps-status-pill" class="text-[11px] font-bold px-3 py-1 rounded-full bg-white text-slate-600 border border-slate-200 shadow-sm">
+              📍 GPS Siap
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Pilih Tugas untuk Watermark</label>
+              <select id="photo-task-select" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-medium focus:ring-2 focus:ring-emerald-500 outline-none"></select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Lokasi (Otomatis GPS / Ketik Manual)</label>
+              <input type="text" id="manual-location-input" placeholder="Otomatis terdeteksi atau ketik manual..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="cursor-pointer flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-sm shadow-md transition active:scale-[0.98]">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+              </svg>
+              <span>Pilih Banyak Foto (Galeri)</span>
+              <input type="file" id="input-gallery-multi" accept="image/*" multiple class="hidden" onchange="handleMultiPhotoUpload(event)" />
+            </label>
+
+            <label class="cursor-pointer flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-2xl bg-white hover:bg-emerald-50 text-emerald-800 font-bold text-sm border-2 border-emerald-200 shadow-sm transition active:scale-[0.98]">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+              <span>Ambil Foto (Kamera)</span>
+              <input type="file" id="input-camera-direct" accept="image/*" capture="environment" class="hidden" onchange="handleMultiPhotoUpload(event)" />
+            </label>
+          </div>
+
+          <!-- Batch Progress Bar -->
+          <div id="batch-progress-box" class="hidden bg-white rounded-2xl p-3.5 border border-emerald-200 shadow-sm space-y-2">
+            <div class="flex items-center justify-between text-xs font-bold text-emerald-900">
+              <span id="batch-progress-text">Memproses foto...</span>
+              <span id="batch-progress-pct">0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-emerald-100 rounded-full overflow-hidden">
+              <div id="batch-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-amber-400 rounded-full transition-all duration-200" style="width: 0%"></div>
+            </div>
+            <p id="batch-savings-info" class="text-[11px] font-semibold text-emerald-700 hidden"></p>
+          </div>
+
+          <div class="space-y-2">
+            <p class="text-xs font-bold text-slate-700">Foto Terunggah Tanggal Ini (<span id="daily-photo-count">0</span>)</p>
+            <div id="daily-photos-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB M: REKAP MATRIKS 17 HARI & GALERI -->
+      <div id="pcontent-M" class="hidden space-y-5">
+        <div class="glass rounded-3xl p-5 border border-emerald-900/10 shadow-soft space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">Ringkasan Kemandirian (17 Hari)</h3>
+              <p class="text-xs text-slate-500">Persentase tugas dikerjakan mandiri (🌟) dari total tugas terisi.</p>
+            </div>
+            <span id="parent-independence-badge" class="px-3.5 py-1.5 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs border border-amber-300">0% Mandiri</span>
+          </div>
+          <div class="w-full h-3 bg-slate-200/80 rounded-full overflow-hidden">
+            <div id="parent-independence-bar" class="h-full bg-gradient-to-r from-amber-400 via-emerald-500 to-teal-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="parent-recap-stats"></div>
+        </div>
+
+        <div class="glass rounded-3xl p-5 border border-emerald-900/10 shadow-soft space-y-3">
+          <h3 class="text-base font-extrabold text-slate-900">Matriks Pantauan (18 Des 2026 – 3 Jan 2027)</h3>
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+            <table class="w-full text-xs border-collapse" id="parent-matrix-table"></table>
+          </div>
+        </div>
+
+        <div class="glass rounded-3xl p-5 border border-emerald-900/10 shadow-soft space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">Galeri Semua Foto Dokumentasi</h3>
+              <p class="text-xs text-slate-500">Ketuk foto untuk memperbesar atau hapus jika perlu.</p>
+            </div>
+            <span id="parent-gallery-total" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">0 Foto</span>
+          </div>
+          <div id="parent-photo-gallery" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5"></div>
+        </div>
+      </div>
+
+      <!-- TAB C: CATATAN ORANG TUA & TANDA TANGAN DIGITAL -->
+      <div id="pcontent-C" class="hidden glass rounded-3xl p-5 sm:p-6 border border-emerald-900/10 shadow-soft space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">C. Catatan Perkembangan & Tanda Tangan</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Tuliskan refleksi perkembangan kemandirian murid selama liburan.</p>
+          </div>
+          <button type="button" onclick="openDetailModal(activeMuridId)" class="px-4 py-2 rounded-xl text-xs font-bold bg-teal-50 text-teal-800 hover:bg-teal-100 border border-teal-200 transition">
+            🖨 Cetak / Simpan PDF
+          </button>
+        </div>
+
+        <div>
+          <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-2">
+            Bagaimana perkembangan kemandirian murid selama menjalankan tugas liburan?
+          </label>
+          <textarea id="parent-reflection-note" rows="4" placeholder="Ceritakan kebiasaan baik baru, semangat murid, atau apresiasi orang tua..." class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-white text-sm focus:ring-2 focus:ring-emerald-500 outline-none transition"></textarea>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="block text-xs sm:text-sm font-bold text-slate-700">Tanda Tangan Digital Orang Tua / Wali</label>
+            <button type="button" onclick="clearSignaturePad()" class="text-xs font-bold text-rose-600 hover:underline">Bersihkan Kanvas</button>
+          </div>
+          <div class="border-2 border-dashed border-emerald-300 rounded-2xl bg-white overflow-hidden relative shadow-inner">
+            <canvas id="signature-canvas" class="w-full h-44 block cursor-crosshair"></canvas>
+            <span class="absolute bottom-2.5 right-3.5 text-[11px] font-medium text-slate-400 pointer-events-none">Goreskan tanda tangan di sini</span>
+          </div>
+          <div id="saved-signature-preview" class="hidden pt-2">
+            <p class="text-xs text-emerald-700 font-bold mb-1.5">Tanda tangan tersimpan:</p>
+            <img id="saved-signature-img" src="" alt="Tanda Tangan Tersimpan" class="h-20 border border-slate-200 rounded-xl bg-white p-1.5 shadow-sm" />
+          </div>
+        </div>
+
+        <div class="flex justify-end">
+          <button onclick="saveReflectionAndSignature()" id="btn-save-note" class="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-sm shadow-md transition active:scale-95">
+            Simpan Catatan & Tanda Tangan
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TUTOR AUTH VIEW (PILIHAN KELAS 6A / 6B) -->
+    <section id="view-tutor-auth" class="hidden max-w-lg mx-auto animate-fade-up">
+      <div class="glass rounded-3xl p-6 sm:p-8 shadow-soft border border-teal-900/10">
+        <div class="text-center mb-6">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-teal-100 to-emerald-100 text-teal-800 flex items-center justify-center mb-3 shadow-inner">
+            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+              <circle cx="12" cy="7.5" r="4"/>
+              <path d="M4 20c0-3.8 3.6-6.5 8-6.5s8 2.7 8 6.5v1H4v-1z"/>
+            </svg>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">Akses Tutor / Guru</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">Pilih kelas Anda lalu masukkan PIN akses.</p>
+        </div>
+
+        <form onsubmit="handleTutorLogin(event)" class="space-y-5">
+          <input type="hidden" id="tutor-role-input" value="6A" />
+          <div class="space-y-2.5">
+            <label class="block text-xs font-bold text-slate-700">Pilih Kelas Tutor</label>
+            <div class="grid grid-cols-2 gap-3">
+              <button type="button" onclick="selectTutorRole('6A')" id="role-card-6A" class="p-4 rounded-2xl border-2 border-sky-500 bg-sky-50 text-left transition shadow-sm">
+                <span class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center mb-2">
+                  <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                    <circle cx="12" cy="7.5" r="4"/>
+                    <path d="M4 20c0-3.8 3.6-6.5 8-6.5s8 2.7 8 6.5v1H4v-1z"/>
+                  </svg>
+                </span>
+                <p class="text-sm font-extrabold text-sky-900">Tutor Kelas 6A</p>
+                <p class="text-xs font-semibold text-sky-700">Ikhwan</p>
+              </button>
+              <button type="button" onclick="selectTutorRole('6B')" id="role-card-6B" class="p-4 rounded-2xl border-2 border-slate-200 bg-white text-left transition hover:border-rose-300">
+                <span class="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center mb-2">
+                  <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                    <circle cx="12" cy="7.5" r="4"/>
+                    <path d="M4 20c0-3.8 3.6-6.5 8-6.5s8 2.7 8 6.5v1H4v-1z"/>
+                  </svg>
+                </span>
+                <p class="text-sm font-extrabold text-rose-900">Tutor Kelas 6B</p>
+                <p class="text-xs font-semibold text-rose-700">Akhwat</p>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">PIN Akses Tutor</label>
+            <input type="password" id="tutor-pin-input" maxlength="8" inputmode="numeric" placeholder="••••" required class="w-full px-4 py-3.5 rounded-xl border border-slate-200 bg-white text-center text-lg tracking-[0.4em] font-extrabold focus:ring-2 focus:ring-teal-500 outline-none transition" />
+          </div>
+
+          <button type="submit" id="btn-tutor-login" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-teal-700 to-emerald-700 hover:from-teal-800 hover:to-emerald-800 text-white font-bold text-sm shadow-md transition active:scale-[0.99]">
+            Masuk Dasbor Tutor / Guru
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 5. TUTOR DASHBOARD VIEW -->
+    <section id="view-tutor-app" class="hidden space-y-6 animate-fade-up">
+      <!-- Tutor Header -->
+      <div class="glass rounded-3xl p-5 border border-teal-900/10 shadow-soft flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Dasbor Tutor / Guru</h2>
+            <span id="tutor-role-badge"></span>
+          </div>
+          <p class="text-xs text-slate-500 mt-0.5">PKBM Tunas Ilmu • 18 Des 2026 – 3 Jan 2027</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="loadDemoData()" id="btn-load-demo" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-200 transition active:scale-95">
+            ✨ Muat Data Demo
+          </button>
+          <button onclick="confirmDeleteDemoData()" id="btn-delete-demo" class="hidden px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200 transition active:scale-95">
+            🗑 Hapus Demo
+          </button>
+          <button onclick="exportSummaryCSV()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm transition active:scale-95">
+            📥 Ekspor CSV
+          </button>
+          <button onclick="logoutTutor()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition active:scale-95">
+            Keluar
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Executive Stat Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div class="glass rounded-3xl p-5 border border-slate-200/80 shadow-sm">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-bold text-slate-500">Total Murid</p>
+            <span class="w-8 h-8 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <circle cx="12" cy="7.5" r="4"/>
+                <path d="M4 20c0-3.8 3.6-6.5 8-6.5s8 2.7 8 6.5v1H4v-1z"/>
+              </svg>
+            </span>
+          </div>
+          <p class="text-3xl font-extrabold text-slate-900 mt-2" id="stat-total-murid">0</p>
+        </div>
+        <div class="glass rounded-3xl p-5 border border-slate-200/80 shadow-sm">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-bold text-slate-500">Laporan Masuk</p>
+            <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-sm">📋</span>
+          </div>
+          <p class="text-3xl font-extrabold text-emerald-700 mt-2" id="stat-total-reports">0</p>
+        </div>
+        <div class="glass rounded-3xl p-5 border border-amber-200/80 bg-amber-50/40 shadow-sm">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-bold text-amber-900">Kemandirian (🌟)</p>
+            <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-sm">🌟</span>
+          </div>
+          <p class="text-3xl font-extrabold text-amber-600 mt-2" id="stat-avg-independence">0%</p>
+        </div>
+        <div class="glass rounded-3xl p-5 border border-slate-200/80 shadow-sm">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-bold text-slate-500">Total Foto</p>
+            <span class="w-8 h-8 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center text-sm">📸</span>
+          </div>
+          <p class="text-3xl font-extrabold text-sky-700 mt-2" id="stat-total-photos">0</p>
+        </div>
+      </div>
+
+      <!-- Tutor Sub-tabs (3 Tabs) -->
+      <div class="flex overflow-x-auto hide-scrollbar gap-2 pb-1">
+        <button onclick="switchTutorTab('murid')" id="ttab-murid" class="shrink-0 px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-teal-700 text-white shadow-sm transition">
+          Rekap Per Murid
+        </button>
+        <button onclick="switchTutorTab('harian')" id="ttab-harian" class="shrink-0 px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">
+          Pantauan Harian
+        </button>
+        <button onclick="switchTutorTab('galeri')" id="ttab-galeri" class="shrink-0 px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">
+          Galeri Foto
+        </button>
+      </div>
+
+      <!-- TUTOR TAB 1: REKAP PER MURID -->
+      <div id="tcontent-murid" class="glass rounded-3xl p-5 border border-slate-200/80 shadow-soft space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h3 class="text-base font-extrabold text-slate-900">Daftar Rekap Kemandirian Murid</h3>
+          <div class="relative w-full sm:w-72">
+            <input type="text" id="tutor-search-input" oninput="renderTutorMuridTable()" placeholder="Cari Nama Murid / Orang Tua..." class="w-full pl-9 pr-4 py-2.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                <th class="py-3.5 px-4 font-bold">Nama Murid & Kelas</th>
+                <th class="py-3.5 px-3 font-bold">Orang Tua / Wali</th>
+                <th class="py-3.5 px-3 font-bold text-center">Rekap Status</th>
+                <th class="py-3.5 px-3 font-bold text-center">Kemandirian</th>
+                <th class="py-3.5 px-3 font-bold text-center">Foto & TTD</th>
+                <th class="py-3.5 px-4 font-bold text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tutor-murid-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TUTOR TAB 2: PANTAUAN HARIAN -->
+      <div id="tcontent-harian" class="hidden glass rounded-3xl p-5 border border-slate-200/80 shadow-soft space-y-5">
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">Pantauan Harian Lintas Murid</h3>
+              <p class="text-xs text-slate-500">Pilih tanggal untuk melihat rekap murid & foto bukti pada tanggal tersebut.</p>
+            </div>
+            <span id="tutor-selected-date-label" class="text-xs font-extrabold px-3 py-1 rounded-full bg-teal-100 text-teal-900">18 Des 2026</span>
+          </div>
+          <div id="tutor-date-pills" class="flex overflow-x-auto hide-scrollbar gap-2 py-1"></div>
+        </div>
+
+        <div id="tutor-daily-cards" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- TUTOR TAB 3: GALERI FOTO -->
+      <div id="tcontent-galeri" class="hidden glass rounded-3xl p-5 border border-slate-200/80 shadow-soft space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">Galeri Foto Kelas</h3>
+            <p class="text-xs text-slate-500">Filter dokumentasi foto berdasarkan murid atau tanggal.</p>
+          </div>
+          <span id="tutor-gallery-count" class="px-3 py-1 rounded-full bg-teal-100 text-teal-900 text-xs font-bold">0 Foto</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <select id="tutor-gallery-filter-murid" onchange="renderTutorGalleryView()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-medium focus:ring-2 focus:ring-teal-500 outline-none">
+            <option value="ALL">Semua Murid</option>
+          </select>
+          <select id="tutor-gallery-filter-date" onchange="renderTutorGalleryView()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-medium focus:ring-2 focus:ring-teal-500 outline-none">
+            <option value="ALL">Semua Tanggal</option>
+          </select>
+        </div>
+        <div id="tutor-photo-gallery" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="no-print mt-auto py-5 text-center text-xs text-slate-500 border-t border-emerald-900/10 bg-white/60">
+    <p class="font-medium">PKBM Tunas Ilmu • Program Latihan Kemandirian Kelas 6 (6A Ikhwan & 6B Akhwat) • 18 Des 2026 – 3 Jan 2027</p>
+  </footer>
+
+  <!-- ==================== MODAL: PENGATURAN KONEKSI GOOGLE SHEETS ==================== -->
+  <div id="connection-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg">📊</span>
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">Pengaturan Koneksi Google Sheets</h3>
+            <p class="text-[11px] text-slate-500">Hubungkan ke Web App URL Google Apps Script Anda</p>
+          </div>
+        </div>
+        <button onclick="closeConnectionModal()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">✕</button>
+      </div>
+
+      <div class="space-y-2">
+        <label class="block text-xs font-bold text-slate-700">Web App URL Google Apps Script</label>
+        <input type="url" id="apps-script-url-input" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+        <p class="text-[11px] text-slate-500 leading-relaxed">
+          Kosongkan untuk menggunakan <strong>Mode Lokal</strong> (tersimpan di browser). Tempel URL Web App hasil deploy <code class="bg-slate-100 px-1 rounded">Code.gs</code> untuk menyimpan ke Google Sheets & Google Drive.
+        </p>
+      </div>
+
+      <div id="conn-test-result" class="hidden text-xs font-semibold p-3 rounded-xl"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+        <button type="button" onclick="resetToLocalMode()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-200 transition">
+          Mode Lokal
+        </button>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="testAppsScriptConnection()" id="btn-test-conn" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            Uji Koneksi
+          </button>
+          <button type="button" onclick="saveAppsScriptConnection()" id="btn-save-conn" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm transition">
+            Simpan & Sinkronkan
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: DETAIL MURID (PRINTABLE) ==================== -->
+  <div id="detail-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+    <div id="detail-modal-content" class="bg-white rounded-3xl w-full max-w-4xl max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <div class="no-print sticky top-0 z-10 bg-white/95 backdrop-blur border-b border-slate-200 px-5 py-3.5 flex items-center justify-between gap-2">
+        <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Detail Lembar Pantauan Murid</h3>
+        <div class="flex items-center gap-2">
+          <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold shadow-sm transition">
+            🖨 Cetak / Simpan PDF
+          </button>
+          <button onclick="closeDetailModal()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold transition">✕</button>
+        </div>
+      </div>
+      <div id="print-area" class="p-5 sm:p-8 space-y-6"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: IMAGE LIGHTBOX ==================== -->
+  <div id="lightbox-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4" onclick="closeLightbox()">
+    <div class="max-w-3xl w-full space-y-3" onclick="event.stopPropagation()">
+      <div class="flex items-start justify-between gap-3 text-white">
+        <div class="space-y-0.5">
+          <p id="lightbox-title" class="text-sm font-bold text-amber-300"></p>
+          <p id="lightbox-meta" class="text-xs text-slate-300"></p>
+        </div>
+        <button onclick="closeLightbox()" class="shrink-0 px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold transition">Tutup ✕</button>
+      </div>
+      <img id="lightbox-img" src="" alt="Perbesar Foto" class="w-full max-h-[78vh] object-contain rounded-2xl bg-black shadow-2xl border border-white/10" />
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CUSTOM CONFIRM ==================== -->
+  <div id="confirm-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <h4 id="confirm-title" class="text-base font-extrabold text-slate-900">Konfirmasi</h4>
+      <p id="confirm-message" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeConfirmModal()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Batal</button>
+        <button id="confirm-ok-btn" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-rose-600 text-white hover:bg-rose-700 transition">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST CONTAINER ==================== -->
+  <div id="toast-container" class="no-print fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // =========================================================
+    // 1. KONFIGURASI & KONSTANTA
+    // =========================================================
+    const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzAXHz1nZGdqiNt9mIHianAYOEaULYhBoH_xhJ8GXOf1b3O2HRI5yE8RSYozt9ENsT3Ig/exec";
+    const LS_KEY_URL = 'kemandirian6_gas_url';
+    const LS_KEY_DATA = 'kemandirian6_local_db_v2';
+
+    const HOLIDAY_DATES = [
+      { iso: '2026-12-18', day: 'Jum', num: '18', mon: 'Des', full: '18 Des 2026' },
+      { iso: '2026-12-19', day: 'Sab', num: '19', mon: 'Des', full: '19 Des 2026' },
+      { iso: '2026-12-20', day: 'Min', num: '20', mon: 'Des', full: '20 Des 2026' },
+      { iso: '2026-12-21', day: 'Sen', num: '21', mon: 'Des', full: '21 Des 2026' },
+      { iso: '2026-12-22', day: 'Sel', num: '22', mon: 'Des', full: '22 Des 2026' },
+      { iso: '2026-12-23', day: 'Rab', num: '23', mon: 'Des', full: '23 Des 2026' },
+      { iso: '2026-12-24', day: 'Kam', num: '24', mon: 'Des', full: '24 Des 2026' },
+      { iso: '2026-12-25', day: 'Jum', num: '25', mon: 'Des', full: '25 Des 2026' },
+      { iso: '2026-12-26', day: 'Sab', num: '26', mon: 'Des', full: '26 Des 2026' },
+      { iso: '2026-12-27', day: 'Min', num: '27', mon: 'Des', full: '27 Des 2026' },
+      { iso: '2026-12-28', day: 'Sen', num: '28', mon: 'Des', full: '28 Des 2026' },
+      { iso: '2026-12-29', day: 'Sel', num: '29', mon: 'Des', full: '29 Des 2026' },
+      { iso: '2026-12-30', day: 'Rab', num: '30', mon: 'Des', full: '30 Des 2026' },
+      { iso: '2026-12-31', day: 'Kam', num: '31', mon: 'Des', full: '31 Des 2026' },
+      { iso: '2027-01-01', day: 'Jum', num: '1',  mon: 'Jan', full: '1 Jan 2027' },
+      { iso: '2027-01-02', day: 'Sab', num: '2',  mon: 'Jan', full: '2 Jan 2027' },
+      { iso: '2027-01-03', day: 'Min', num: '3',  mon: 'Jan', full: '3 Jan 2027' }
+    ];
+
+    const KELAS_META = {
+      '6A': { short: '6A Ikhwan', full: 'Kelas 6A (Ikhwan)', badge: 'bg-sky-100 text-sky-800 border-sky-200' },
+      '6B': { short: '6B Akhwat', full: 'Kelas 6B (Akhwat)', badge: 'bg-rose-100 text-rose-800 border-rose-200' }
+    };
+
+    const STATUS_META = {
+      bintang: { symbol: '🌟', label: 'Mandiri', cls: 'bg-amber-100 text-amber-900 border-amber-300' },
+      cek:     { symbol: '✓',  label: 'Diingatkan', cls: 'bg-emerald-100 text-emerald-900 border-emerald-300' },
+      udzur:   { symbol: 'U',  label: 'Berhalangan', cls: 'bg-sky-100 text-sky-900 border-sky-300' },
+      tidak:   { symbol: '–',  label: 'Tidak', cls: 'bg-rose-100 text-rose-900 border-rose-300' }
+    };
+
+    // =========================================================
+    // 2. STATE APLIKASI
+    // =========================================================
+    let state = {
+      murid: [],
+      laporan: [],
+      foto: [],
+      pengaturan: {
+        pin_tutor_6a: '6111',
+        pin_tutor_6b: '6222',
+        periode: '18 Desember 2026 – 3 Januari 2027'
+      }
+    };
+
+    let currentView = 'landing';
+    let activeMuridId = null;
+    let tutorRole = null; // '6A' | '6B' | null
+    let loginClassFilter = 'ALL';
+    let currentParentTab = 'B';
+    let currentTutorTab = 'murid';
+    let selectedParentDate = HOLIDAY_DATES[0].iso;
+    let selectedTutorDate = HOLIDAY_DATES[0].iso;
+    let draftDailyStatuses = {}; // { 1: 'bintang', 2: 'cek', 3: '' }
+    let hasTask3Visible = true;
+    let sigCanvas = null, sigCtx = null, sigDrawing = false, sigHasStrokes = false;
+    let pendingConfirmCallback = null;
+
+    // =========================================================
+    // 3. UTILITAS DASAR & KONEKSI GOOGLE SHEETS
+    // =========================================================
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getKelasBadgeHtml(kelas) {
+      const k = KELAS_META[kelas] || KELAS_META['6A'];
+      return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold border ${k.badge}">${k.short}</span>`;
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        success: 'bg-emerald-700 text-white border-emerald-600',
+        error: 'bg-rose-600 text-white border-rose-500',
+        info: 'bg-slate-800 text-white border-slate-700'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl text-xs font-bold shadow-xl border ${colors[type] || colors.info} animate-fade-up`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s';
+        setTimeout(() => el.remove(), 250);
+      }, 3200);
+    }
+
+    function showConfirm(title, message, onOk) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      pendingConfirmCallback = onOk;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+      pendingConfirmCallback = null;
+    }
+
+    document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+      const cb = pendingConfirmCallback;
+      closeConfirmModal();
+      if (cb) cb();
+    });
+
+    function getAppsScriptUrl() {
+      const saved = localStorage.getItem(LS_KEY_URL);
+      if (saved === '__LOCAL__') return '';
+      if (saved && saved.trim()) return saved.trim();
+      return DEFAULT_APPS_SCRIPT_URL;
+    }
+
+    function isSheetsMode() {
+      return Boolean(getAppsScriptUrl());
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(LS_KEY_DATA);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.murid = Array.isArray(parsed.murid) ? parsed.murid : [];
+          state.laporan = Array.isArray(parsed.laporan) ? parsed.laporan : [];
+          state.foto = Array.isArray(parsed.foto) ? parsed.foto : [];
+          if (parsed.pengaturan) state.pengaturan = { ...state.pengaturan, ...parsed.pengaturan };
+        }
+      } catch (_) {}
+    }
+
+    function saveLocalState() {
+      try {
+        localStorage.setItem(LS_KEY_DATA, JSON.stringify(state));
+      } catch (e) {
+        console.warn('LocalStorage penuh:', e);
+      }
+    }
+
+    function updateConnectionBadge(syncing = false) {
+      const badge = document.getElementById('conn-status-badge');
+      const dot = document.getElementById('conn-dot');
+      const text = document.getElementById('conn-text');
+      if (syncing) {
+        badge.className = 'inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full bg-sky-50 text-sky-800 border border-sky-300 transition';
+        dot.className = 'w-2 h-2 rounded-full bg-sky-500 animate-pulse';
+        text.textContent = 'Menyinkronkan...';
+        return;
+      }
+      if (isSheetsMode()) {
+        badge.className = 'inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-300 hover:brightness-95 transition active:scale-95';
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+        text.textContent = 'Terhubung Google Sheets';
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full bg-amber-50 text-amber-800 border border-amber-300 hover:brightness-95 transition active:scale-95';
+        dot.className = 'w-2 h-2 rounded-full bg-amber-500';
+        text.textContent = 'Mode Lokal';
+      }
+    }
+
+    async function apiPost(payload) {
+      const url = getAppsScriptUrl();
+      if (!url) throw new Error('LOCAL_MODE');
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || 'Permintaan ditolak server');
+      return data;
+    }
+
+    async function syncAllData(showNotif = false) {
+      const url = getAppsScriptUrl();
+      if (!url) {
+        updateConnectionBadge(false);
+        loadLocalState();
+        refreshActiveViews();
+        if (showNotif) showToast('Data lokal dimuat.', 'info');
+        return;
+      }
+      updateConnectionBadge(true);
+      try {
+        const res = await fetch(`${url}?action=getAllData`);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || 'Gagal mengambil data');
+        state.murid = (data.murid || []).map(m => ({ ...m, kelas: m.kelas || '6A' }));
+        state.laporan = data.laporan || [];
+        state.foto = data.foto || [];
+        if (data.pengaturan) {
+          state.pengaturan = { ...state.pengaturan, ...data.pengaturan };
+          if (state.pengaturan.periode) {
+            document.getElementById('header-periode-text').textContent = state.pengaturan.periode;
+          }
+        }
+        saveLocalState();
+        updateConnectionBadge(false);
+        refreshActiveViews();
+        if (showNotif) showToast('Berhasil disinkronkan dari Google Sheets!', 'success');
+      } catch (err) {
+        loadLocalState();
+        updateConnectionBadge(false);
+        refreshActiveViews();
+        if (showNotif) showToast('Gagal sinkronisasi (cache lokal digunakan): ' + err.message, 'error');
+      }
+    }
+
+    // Connection Modal
+    function openConnectionModal() {
+      document.getElementById('apps-script-url-input').value = getAppsScriptUrl();
+      const box = document.getElementById('conn-test-result');
+      box.classList.add('hidden');
+      document.getElementById('connection-modal').classList.remove('hidden');
+    }
+
+    function closeConnectionModal() {
+      document.getElementById('connection-modal').classList.add('hidden');
+    }
+
+    async function testAppsScriptConnection() {
+      const url = document.getElementById('apps-script-url-input').value.trim();
+      const box = document.getElementById('conn-test-result');
+      const btn = document.getElementById('btn-test-conn');
+      if (!url) {
+        box.className = 'text-xs font-semibold p-3 rounded-xl bg-amber-50 text-amber-800 border border-amber-200';
+        box.textContent = 'URL kosong — aplikasi akan berjalan dalam Mode Lokal.';
+        box.classList.remove('hidden');
+        return;
+      }
+      btn.disabled = true; btn.textContent = 'Menguji...';
+      try {
+        const res = await fetch(`${url}?action=getAllData`);
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || 'Respons tidak valid');
+        box.className = 'text-xs font-semibold p-3 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200';
+        box.textContent = `✓ Terhubung! Ditemukan ${(data.murid || []).length} murid & ${(data.laporan || []).length} laporan.`;
+      } catch (err) {
+        box.className = 'text-xs font-semibold p-3 rounded-xl bg-rose-50 text-rose-800 border border-rose-200';
+        box.textContent = '✕ Gagal terhubung: ' + err.message;
+      } finally {
+        box.classList.remove('hidden');
+        btn.disabled = false; btn.textContent = 'Uji Koneksi';
+      }
+    }
+
+    async function saveAppsScriptConnection() {
+      const url = document.getElementById('apps-script-url-input').value.trim();
+      localStorage.setItem(LS_KEY_URL, url ? url : '__LOCAL__');
+      closeConnectionModal();
+      await syncAllData(true);
+    }
+
+    function resetToLocalMode() {
+      localStorage.setItem(LS_KEY_URL, '__LOCAL__');
+      document.getElementById('apps-script-url-input').value = '';
+      closeConnectionModal();
+      updateConnectionBadge(false);
+      loadLocalState();
+      refreshActiveViews();
+      showToast('Beralih ke Mode Lokal.', 'info');
+    }
+
+    // =========================================================
+    // 4. NAVIGASI & GUIDE ACCORDION
+    // =========================================================
+    function toggleGuideCard(scope) {
+      const content = document.getElementById(`guide-content-${scope}`);
+      const chev = document.getElementById(`guide-chevron-${scope}`);
+      const hidden = content.classList.toggle('hidden');
+      chev.style.transform = hidden ? 'rotate(0deg)' : 'rotate(180deg)';
+    }
+
+    function navigateTo(target) {
+      ['view-landing', 'view-parent-auth', 'view-parent-app', 'view-tutor-auth', 'view-tutor-app']
+        .forEach(id => document.getElementById(id).classList.add('hidden'));
+
+      if (target === 'landing') {
+        currentView = 'landing';
+        document.getElementById('view-landing').classList.remove('hidden');
+      } else if (target === 'parent') {
+        if (activeMuridId && state.murid.some(m => m.id_murid === activeMuridId)) {
+          currentView = 'parent-app';
+          document.getElementById('view-parent-app').classList.remove('hidden');
+          renderParentDashboard();
+        } else {
+          currentView = 'parent-auth';
+          document.getElementById('view-parent-auth').classList.remove('hidden');
+          populateLoginAccountDropdown();
+        }
+      } else if (target === 'tutor') {
+        if (tutorRole) {
+          currentView = 'tutor-app';
+          document.getElementById('view-tutor-app').classList.remove('hidden');
+          renderTutorDashboard();
+        } else {
+          currentView = 'tutor-auth';
+          document.getElementById('view-tutor-auth').classList.remove('hidden');
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function refreshActiveViews() {
+      if (currentView === 'parent-auth') populateLoginAccountDropdown();
+      else if (currentView === 'parent-app') renderParentDashboard();
+      else if (currentView === 'tutor-app') renderTutorDashboard();
+    }
+
+    // =========================================================
+    // 5. PARENT AUTH (LOGIN & REGISTER)
+    // =========================================================
+    function switchParentAuthTab(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('form-parent-login').classList.toggle('hidden', !isLogin);
+      document.getElementById('form-parent-register').classList.toggle('hidden', isLogin);
+      document.getElementById('auth-tab-login').className = isLogin
+        ? 'py-2.5 text-sm font-bold rounded-xl bg-white text-emerald-800 shadow-sm transition'
+        : 'py-2.5 text-sm font-bold rounded-xl text-slate-500 hover:text-slate-800 transition';
+      document.getElementById('auth-tab-register').className = !isLogin
+        ? 'py-2.5 text-sm font-bold rounded-xl bg-white text-emerald-800 shadow-sm transition'
+        : 'py-2.5 text-sm font-bold rounded-xl text-slate-500 hover:text-slate-800 transition';
+    }
+
+    function setLoginClassFilter(cls) {
+      loginClassFilter = cls;
+      ['ALL', '6A', '6B'].forEach(c => {
+        const el = document.getElementById(`lcf-${c}`);
+        if (c === cls) {
+          el.className = 'py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow-sm transition';
+        } else if (c === '6A') {
+          el.className = 'py-2 rounded-xl text-xs font-bold bg-white text-sky-800 border border-sky-200 hover:bg-sky-50 transition';
+        } else if (c === '6B') {
+          el.className = 'py-2 rounded-xl text-xs font-bold bg-white text-rose-800 border border-rose-200 hover:bg-rose-50 transition';
+        } else {
+          el.className = 'py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition';
+        }
+      });
+      populateLoginAccountDropdown();
+    }
+
+    function populateLoginAccountDropdown() {
+      const sel = document.getElementById('login-account-select');
+      const filtered = state.murid.filter(m => loginClassFilter === 'ALL' || (m.kelas || '6A') === loginClassFilter);
+      sel.innerHTML = '<option value="">-- Pilih murid dari daftar --</option>' +
+        filtered.map(m => {
+          const kLabel = KELAS_META[m.kelas || '6A']?.short || '6A Ikhwan';
+          return `<option value="${escapeHtml(m.id_murid)}">${escapeHtml(m.nama_murid)} (${kLabel}) — ${escapeHtml(m.nama_ortu)}</option>`;
+        }).join('');
+    }
+
+    function onSelectLoginAccount() {
+      const id = document.getElementById('login-account-select').value;
+      const m = state.murid.find(x => x.id_murid === id);
+      if (m) document.getElementById('login-child-name').value = m.nama_murid;
+    }
+
+    function selectRegKelas(kelas) {
+      document.getElementById('reg-kelas').value = kelas;
+      const is6A = kelas === '6A';
+      document.getElementById('reg-card-6A').className = is6A
+        ? 'p-3.5 rounded-2xl border-2 border-sky-500 bg-sky-50 text-left transition shadow-sm'
+        : 'p-3.5 rounded-2xl border-2 border-slate-200 bg-white text-left transition hover:border-sky-300';
+      document.getElementById('reg-check-6A').className = is6A
+        ? 'w-4 h-4 rounded-full bg-sky-600 text-white text-[10px] flex items-center justify-center font-bold'
+        : 'w-4 h-4 rounded-full bg-slate-200 text-transparent text-[10px] flex items-center justify-center font-bold';
+      document.getElementById('reg-card-6B').className = !is6A
+        ? 'p-3.5 rounded-2xl border-2 border-rose-500 bg-rose-50 text-left transition shadow-sm'
+        : 'p-3.5 rounded-2xl border-2 border-slate-200 bg-white text-left transition hover:border-rose-300';
+      document.getElementById('reg-check-6B').className = !is6A
+        ? 'w-4 h-4 rounded-full bg-rose-600 text-white text-[10px] flex items-center justify-center font-bold'
+        : 'w-4 h-4 rounded-full bg-slate-200 text-transparent text-[10px] flex items-center justify-center font-bold';
+    }
+
+    function handleParentLogin(e) {
+      e.preventDefault();
+      const selId = document.getElementById('login-account-select').value;
+      const name = document.getElementById('login-child-name').value.trim().toLowerCase();
+      const pin = document.getElementById('login-pin').value.trim();
+
+      let murid = selId ? state.murid.find(m => m.id_murid === selId) : null;
+      if (!murid) {
+        murid = state.murid.find(m => String(m.nama_murid || '').trim().toLowerCase() === name);
+      }
+      if (!murid) {
+        showToast('Akun murid tidak ditemukan. Silakan daftar murid baru.', 'error');
+        return;
+      }
+      if (String(murid.pin || '').trim() !== pin) {
+        showToast('PIN tidak sesuai. Silakan coba lagi.', 'error');
+        return;
+      }
+      activeMuridId = murid.id_murid;
+      document.getElementById('login-pin').value = '';
+      showToast(`Selamat datang, ${murid.nama_ortu}!`, 'success');
+      navigateTo('parent');
+    }
+
+    async function handleParentRegister(e) {
+      e.preventDefault();
+      const kelas = document.getElementById('reg-kelas').value || '6A';
+      const nama_murid = document.getElementById('reg-child-name').value.trim();
+      const nama_ortu = document.getElementById('reg-parent-name').value.trim();
+      const pin = document.getElementById('reg-pin').value.trim();
+
+      if (!nama_murid || !nama_ortu || !/^\d{4}$/.test(pin)) {
+        showToast('Lengkapi nama murid, nama orang tua, dan PIN 4 angka.', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('btn-register-submit');
+      btn.disabled = true; btn.textContent = 'Mendaftarkan...';
+
+      const payload = {
+        action: 'registerMurid',
+        nama_murid, kelas, nama_ortu, pin,
+        tugas_1: 'Merapikan tempat tidur', target_1: 'Setiap pagi',
+        tugas_2: 'Mencuci piring sendiri', target_2: 'Setelah makan',
+        tugas_3: 'Melipat pakaian sendiri', target_3: '3 kali sepekan'
+      };
+
+      try {
+        let newMurid;
+        if (isSheetsMode()) {
+          const res = await apiPost(payload);
+          newMurid = res.murid;
+        } else {
+          newMurid = {
+            id_murid: 'MRD_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+            ...payload,
+            catatan_ortu: '', ttd_url: '', updated_at: new Date().toISOString()
+          };
+        }
+        state.murid.push(newMurid);
+        saveLocalState();
+        activeMuridId = newMurid.id_murid;
+        currentParentTab = 'A';
+        document.getElementById('form-parent-register').reset();
+        selectRegKelas('6A');
+        showToast('Pendaftaran berhasil! Silakan cek kesepakatan tugas.', 'success');
+        navigateTo('parent');
+      } catch (err) {
+        showToast('Gagal mendaftar: ' + err.message, 'error');
+      } finally {
+        btn.disabled = false; btn.textContent = 'Daftar & Mulai Lapor';
+      }
+    }
+
+    function logoutParent() {
+      activeMuridId = null;
+      navigateTo('landing');
+    }
+
+    // =========================================================
+    // 6. PARENT DASHBOARD (TUGAS, LAPORAN, MULTI-FOTO, REKAP, TTD)
+    // =========================================================
+    function getActiveMurid() {
+      return state.murid.find(m => m.id_murid === activeMuridId) || null;
+    }
+
+    function getMuridTasksList(m) {
+      const list = [];
+      if (m.tugas_1) list.push({ num: 1, name: m.tugas_1, target: m.target_1 || 'Sesuai kesepakatan' });
+      if (m.tugas_2) list.push({ num: 2, name: m.tugas_2, target: m.target_2 || 'Sesuai kesepakatan' });
+      if (m.tugas_3 && String(m.tugas_3).trim()) list.push({ num: 3, name: m.tugas_3, target: m.target_3 || 'Sesuai kesepakatan' });
+      return list;
+    }
+
+    function switchParentTab(tab) {
+      currentParentTab = tab;
+      ['A', 'B', 'M', 'C'].forEach(t => {
+        const btn = document.getElementById(`ptab-${t}`);
+        const content = document.getElementById(`pcontent-${t}`);
+        const active = t === tab;
+        btn.className = active
+          ? 'shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow-sm transition'
+          : 'shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50 transition';
+        content.classList.toggle('hidden', !active);
+      });
+      renderParentDashboard();
+      if (tab === 'C') resizeSignatureCanvas();
+    }
+
+    function renderParentDashboard() {
+      const m = getActiveMurid();
+      if (!m) return;
+
+      document.getElementById('parent-avatar-initial').textContent = (m.nama_murid || 'M').charAt(0).toUpperCase();
+      document.getElementById('parent-header-child').textContent = m.nama_murid;
+      document.getElementById('parent-header-kelas-badge').innerHTML = getKelasBadgeHtml(m.kelas || '6A');
+      document.getElementById('parent-header-parent').textContent = m.nama_ortu;
+
+      // Sync tab styling
+      ['A', 'B', 'M', 'C'].forEach(t => {
+        const active = t === currentParentTab;
+        document.getElementById(`ptab-${t}`).className = active
+          ? 'shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow-sm transition'
+          : 'shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50 transition';
+        document.getElementById(`pcontent-${t}`).classList.toggle('hidden', !active);
+      });
+
+      if (currentParentTab === 'A') renderParentTabA(m);
+      else if (currentParentTab === 'B') renderParentTabB(m);
+      else if (currentParentTab === 'M') renderParentTabM(m);
+      else if (currentParentTab === 'C') renderParentTabC(m);
+    }
+
+    // --- TAB A ---
+    function renderParentTabA(m) {
+      document.getElementById('edit-tugas-1').value = m.tugas_1 || '';
+      document.getElementById('edit-target-1').value = m.target_1 || '';
+      document.getElementById('edit-tugas-2').value = m.tugas_2 || '';
+      document.getElementById('edit-target-2').value = m.target_2 || '';
+      document.getElementById('edit-tugas-3').value = m.tugas_3 || '';
+      document.getElementById('edit-target-3').value = m.target_3 || '';
+      hasTask3Visible = Boolean(m.tugas_3 && String(m.tugas_3).trim());
+      updateTask3Visibility();
+    }
+
+    function updateTask3Visibility() {
+      document.getElementById('task3-card').classList.toggle('hidden', !hasTask3Visible);
+      document.getElementById('btn-toggle-task3').classList.toggle('hidden', hasTask3Visible);
+    }
+
+    function toggleTask3Slot() {
+      hasTask3Visible = true;
+      updateTask3Visibility();
+    }
+
+    function clearAndHideTask3() {
+      document.getElementById('edit-tugas-3').value = '';
+      document.getElementById('edit-target-3').value = '';
+      hasTask3Visible = false;
+      updateTask3Visibility();
+    }
+
+    async function saveAgreedTasks() {
+      const m = getActiveMurid();
+      if (!m) return;
+      const tugas_1 = document.getElementById('edit-tugas-1').value.trim();
+      const target_1 = document.getElementById('edit-target-1').value.trim();
+      const tugas_2 = document.getElementById('edit-tugas-2').value.trim();
+      const target_2 = document.getElementById('edit-target-2').value.trim();
+      const tugas_3 = hasTask3Visible ? document.getElementById('edit-tugas-3').value.trim() : '';
+      const target_3 = hasTask3Visible ? document.getElementById('edit-target-3').value.trim() : '';
+
+      if (!tugas_1 || !tugas_2) {
+        showToast('Minimal 2 jenis tugas wajib diisi.', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('btn-save-tasks');
+      btn.disabled = true; btn.textContent = 'Menyimpan...';
+      try {
+        if (isSheetsMode()) {
+          await apiPost({ action: 'updateTugas', id_murid: m.id_murid, tugas_1, target_1, tugas_2, target_2, tugas_3, target_3 });
+        }
+        Object.assign(m, { tugas_1, target_1, tugas_2, target_2, tugas_3, target_3, updated_at: new Date().toISOString() });
+        saveLocalState();
+        showToast('Kesepakatan tugas berhasil disimpan!', 'success');
+      } catch (err) {
+        showToast('Gagal menyimpan tugas: ' + err.message, 'error');
+      } finally {
+        btn.disabled = false; btn.textContent = 'Simpan Kesepakatan Tugas';
+      }
+    }
+
+    // --- TAB B: HARIAN & MULTI-FOTO ---
+    function renderParentTabB(m) {
+      const dObj = HOLIDAY_DATES.find(d => d.iso === selectedParentDate) || HOLIDAY_DATES[0];
+      document.getElementById('selected-date-label').textContent = dObj.full;
+
+      // Date pills
+      const pillsEl = document.getElementById('parent-date-pills');
+      pillsEl.innerHTML = HOLIDAY_DATES.map(d => {
+        const isSel = d.iso === selectedParentDate;
+        const hasReport = state.laporan.some(r => r.id_murid === m.id_murid && r.tanggal === d.iso && r.status);
+        return `
+          <button type="button" onclick="selectParentDate('${d.iso}')" class="shrink-0 w-14 py-2 rounded-2xl border text-center transition ${isSel ? 'bg-emerald-600 text-white border-emerald-600 shadow-md scale-105' : 'bg-white text-slate-700 border-slate-200 hover:border-emerald-300'}">
+            <p class="text-[10px] font-bold ${isSel ? 'text-emerald-100' : 'text-slate-400'}">${d.day}</p>
+            <p class="text-sm font-extrabold leading-tight">${d.num}</p>
+            <p class="text-[10px] font-semibold ${isSel ? 'text-amber-200' : 'text-slate-500'}">${d.mon}</p>
+            <span class="inline-block w-1.5 h-1.5 rounded-full mt-0.5 ${hasReport ? (isSel ? 'bg-amber-300' : 'bg-emerald-500') : 'bg-transparent'}"></span>
+          </button>
+        `;
+      }).join('');
+
+      // Load existing daily report into draft
+      const tasks = getMuridTasksList(m);
+      draftDailyStatuses = {};
+      let note = '';
+      tasks.forEach(t => {
+        const rep = state.laporan.find(r => r.id_murid === m.id_murid && r.tanggal === selectedParentDate && Number(r.nomor_tugas) === t.num);
+        draftDailyStatuses[t.num] = rep ? (rep.status || '') : '';
+        if (rep && rep.catatan_harian) note = rep.catatan_harian;
+      });
+      document.getElementById('daily-note-input').value = note;
+
+      renderDailyTasksCards(tasks);
+
+      // Photo task select
+      const sel = document.getElementById('photo-task-select');
+      sel.innerHTML = tasks.map(t => `<option value="${t.num}">${t.num}. ${escapeHtml(t.name)}</option>`).join('') +
+        `<option value="0">Dokumentasi Umum Kemandirian</option>`;
+
+      renderDailyPhotosGrid(m);
+    }
+
+    function selectParentDate(iso) {
+      selectedParentDate = iso;
+      renderParentTabB(getActiveMurid());
+    }
+
+    function setDraftStatus(taskNum, statusKey) {
+      draftDailyStatuses[taskNum] = draftDailyStatuses[taskNum] === statusKey ? '' : statusKey;
+      renderDailyTasksCards(getMuridTasksList(getActiveMurid()));
+    }
+
+    function renderDailyTasksCards(tasks) {
+      const box = document.getElementById('daily-tasks-container');
+      box.innerHTML = tasks.map(t => {
+        const cur = draftDailyStatuses[t.num] || '';
+        const btns = ['bintang', 'cek', 'udzur', 'tidak'].map(k => {
+          const meta = STATUS_META[k];
+          const active = cur === k;
+          return `
+            <button type="button" onclick="setDraftStatus(${t.num}, '${k}')" class="flex-1 py-2.5 px-2 rounded-xl border text-xs font-bold transition flex flex-col items-center justify-center gap-0.5 ${active ? meta.cls + ' ring-2 ring-emerald-500/40 shadow-sm scale-[1.02]' : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-white'}">
+              <span class="text-base leading-none">${meta.symbol}</span>
+              <span class="text-[10px]">${meta.label}</span>
+            </button>
+          `;
+        }).join('');
+        return `
+          <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="text-sm font-extrabold text-slate-900">${t.num}. ${escapeHtml(t.name)}</p>
+                <p class="text-[11px] text-slate-500">Target: ${escapeHtml(t.target)}</p>
+              </div>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${cur ? STATUS_META[cur].cls : 'bg-slate-100 text-slate-500'}">
+                ${cur ? STATUS_META[cur].symbol + ' ' + STATUS_META[cur].label : 'Kosong / Libur'}
+              </span>
+            </div>
+            <div class="grid grid-cols-4 gap-2">${btns}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function saveDailyReport() {
+      const m = getActiveMurid();
+      if (!m) return;
+      const tasks = getMuridTasksList(m);
+      const note = document.getElementById('daily-note-input').value.trim();
+      const btn = document.getElementById('btn-save-report');
+      btn.disabled = true; btn.textContent = 'Menyimpan...';
+
+      try {
+        const now = new Date().toISOString();
+        for (const t of tasks) {
+          const status = draftDailyStatuses[t.num] || '';
+          const id_laporan = `${m.id_murid}_${selectedParentDate}_${t.num}`;
+          if (isSheetsMode()) {
+            await apiPost({
+              action: 'saveLaporan',
+              id_murid: m.id_murid,
+              tanggal: selectedParentDate,
+              nomor_tugas: t.num,
+              status,
+              catatan_harian: note
+            });
+          }
+          const idx = state.laporan.findIndex(r => r.id_laporan === id_laporan);
+          const rec = { id_laporan, id_murid: m.id_murid, tanggal: selectedParentDate, nomor_tugas: t.num, status, catatan_harian: note, updated_at: now };
+          if (idx >= 0) state.laporan[idx] = rec;
+          else state.laporan.push(rec);
+        }
+        saveLocalState();
+        renderParentTabB(m);
+        showToast('Laporan harian berhasil disimpan!', 'success');
+      } catch (err) {
+        showToast('Gagal menyimpan laporan: ' + err.message, 'error');
+      } finally {
+        btn.disabled = false; btn.textContent = 'Simpan Status & Catatan Harian';
+      }
+    }
+
+    // --- GPS & MULTI-PHOTO COMPRESSION + WATERMARK ---
+    function getDeviceLocationText() {
+      return new Promise(resolve => {
+        const manual = document.getElementById('manual-location-input').value.trim();
+        if (manual) return resolve(manual);
+        const pill = document.getElementById('gps-status-pill');
+        if (!navigator.geolocation) {
+          pill.textContent = '📍 Lokasi Manual';
+          return resolve('Lokasi tidak tersedia');
+        }
+        pill.textContent = '📍 Mendeteksi GPS...';
+        navigator.geolocation.getCurrentPosition(
+          async pos => {
+            const lat = pos.coords.latitude.toFixed(5);
+            const lon = pos.coords.longitude.toFixed(5);
+            let locStr = `${lat}, ${lon}`;
+            try {
+              const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=14`);
+              if (res.ok) {
+                const j = await res.json();
+                const a = j.address || {};
+                const city = a.city || a.town || a.county || a.village || a.suburb;
+                const prov = a.state;
+                if (city) locStr = prov ? `${city}, ${prov}` : city;
+              }
+            } catch (_) {}
+            document.getElementById('manual-location-input').value = locStr;
+            pill.textContent = '📍 GPS Terdeteksi';
+            resolve(locStr);
+          },
+          () => {
+            pill.textContent = '📍 GPS Nonaktif';
+            resolve('Rumah / Lokasi Murid');
+          },
+          { enableHighAccuracy: false, timeout: 6000 }
+        );
+      });
+    }
+
+    function compressAndWatermarkImage(file, meta) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Gagal membaca file gambar'));
+        reader.onload = ev => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Format gambar tidak didukung'));
+          img.onload = () => {
+            const maxDim = 900;
+            let w = img.width, h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+              else { w = Math.round((w * maxDim) / h); h = maxDim; }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+
+            // Watermark bar
+            const barH = Math.max(76, Math.round(h * 0.16));
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.80)';
+            ctx.fillRect(0, h - barH, w, barH);
+            ctx.fillStyle = meta.kelas === '6B' ? '#F43F5E' : '#0EA5E9';
+            ctx.fillRect(0, h - barH, 6, barH);
+
+            const fs1 = Math.max(13, Math.round(barH * 0.21));
+            const fs2 = Math.max(11, Math.round(barH * 0.17));
+            ctx.fillStyle = '#FDE68A';
+            ctx.font = `bold ${fs1}px "Plus Jakarta Sans", sans-serif`;
+            ctx.fillText(`PKBM Tunas Ilmu • ${meta.namaMurid} (${meta.kelasFull})`, 16, h - barH + fs1 + 8);
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = `600 ${fs2}px "Plus Jakarta Sans", sans-serif`;
+            ctx.fillText(`Tugas: ${meta.namaTugas}`, 16, h - barH + fs1 + fs2 + 16);
+
+            ctx.fillStyle = '#CBD5E1';
+            ctx.font = `500 ${fs2}px "Plus Jakarta Sans", sans-serif`;
+            ctx.fillText(`${meta.waktu}  |  ${meta.lokasi}`, 16, h - 10);
+
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.65);
+            const kbCompressed = Math.max(1, Math.round((dataUrl.length * 3) / 4 / 1024));
+            const kbOriginal = Math.max(1, Math.round(file.size / 1024));
+            resolve({ dataUrl, kbCompressed, kbOriginal });
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleMultiPhotoUpload(event) {
+      const files = Array.from(event.target.files || []);
+      event.target.value = '';
+      if (files.length === 0) return;
+
+      const m = getActiveMurid();
+      if (!m) return;
+
+      const sel = document.getElementById('photo-task-select');
+      const taskNum = Number(sel.value || 0);
+      const taskName = sel.options[sel.selectedIndex]?.textContent.replace(/^\d+\.\s*/, '') || 'Kegiatan Kemandirian';
+      const kelasFull = KELAS_META[m.kelas || '6A']?.full || 'Kelas 6A (Ikhwan)';
+
+      const box = document.getElementById('batch-progress-box');
+      const pText = document.getElementById('batch-progress-text');
+      const pPct = document.getElementById('batch-progress-pct');
+      const pBar = document.getElementById('batch-progress-bar');
+      const pSave = document.getElementById('batch-savings-info');
+
+      box.classList.remove('hidden');
+      pSave.classList.add('hidden');
+      pBar.style.width = '5%';
+      pText.textContent = `Mendeteksi lokasi & menyiapkan ${files.length} foto...`;
+      pPct.textContent = '5%';
+
+      const lokasi = await getDeviceLocationText();
+      let totalOrigKb = 0, totalCompKb = 0, successCount = 0;
+
+      for (let i = 0; i < files.length; i++) {
+        const pct = Math.round(((i + 0.5) / files.length) * 100);
+        pText.textContent = `Mengompres & mengunggah foto ${i + 1} dari ${files.length}...`;
+        pPct.textContent = `${pct}%`;
+        pBar.style.width = `${pct}%`;
+
+        try {
+          const now = new Date();
+          const waktu = now.toLocaleString('id-ID', {
+            day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+          }) + ' WIB';
+
+          const { dataUrl, kbCompressed, kbOriginal } = await compressAndWatermarkImage(files[i], {
+            namaMurid: m.nama_murid,
+            kelas: m.kelas || '6A',
+            kelasFull,
+            namaTugas: taskName,
+            waktu,
+            lokasi
+          });
+
+          totalOrigKb += kbOriginal;
+          totalCompKb += kbCompressed;
+
+          let savedPhoto;
+          if (isSheetsMode()) {
+            const res = await apiPost({
+              action: 'uploadFoto',
+              id_murid: m.id_murid,
+              kelas: m.kelas || '6A',
+              tanggal: selectedParentDate,
+              nomor_tugas: taskNum,
+              nama_tugas: taskName,
+              waktu_foto: waktu,
+              lokasi,
+              base64_data: dataUrl,
+              ukuran_kb: kbCompressed
+            });
+            savedPhoto = res.foto;
+          } else {
+            savedPhoto = {
+              id_foto: 'FTO_' + Date.now() + '_' + Math.floor(Math.random() * 10000),
+              id_murid: m.id_murid,
+              kelas: m.kelas || '6A',
+              tanggal: selectedParentDate,
+              nomor_tugas: taskNum,
+              nama_tugas: taskName,
+              waktu_foto: waktu,
+              lokasi,
+              file_id: 'local',
+              url_foto: dataUrl,
+              ukuran_kb: kbCompressed,
+              created_at: now.toISOString()
+            };
+          }
+
+          state.foto.unshift(savedPhoto);
+          successCount++;
+        } catch (err) {
+          showToast(`Foto ke-${i + 1} gagal: ${err.message}`, 'error');
+        }
+      }
+
+      saveLocalState();
+      pBar.style.width = '100%';
+      pPct.textContent = '100%';
+      pText.textContent = `Selesai! ${successCount} dari ${files.length} foto berhasil diunggah.`;
+      if (totalOrigKb > 0) {
+        const savedPct = Math.max(0, Math.round((1 - totalCompKb / totalOrigKb) * 100));
+        pSave.textContent = `Hemat ukuran file: ${totalOrigKb} KB → ${totalCompKb} KB (lebih ringan ${savedPct}%).`;
+        pSave.classList.remove('hidden');
+      }
+      renderDailyPhotosGrid(m);
+      showToast(`${successCount} foto berhasil diunggah!`, 'success');
+    }
+
+    function renderDailyPhotosGrid(m) {
+      const photos = state.foto.filter(p => p.id_murid === m.id_murid && p.tanggal === selectedParentDate);
+      document.getElementById('daily-photo-count').textContent = photos.length;
+      const grid = document.getElementById('daily-photos-grid');
+      if (photos.length === 0) {
+        grid.innerHTML = `<p class="col-span-full text-xs text-slate-400 italic py-4 text-center">Belum ada foto bukti diunggah untuk tanggal ini.</p>`;
+        return;
+      }
+      grid.innerHTML = photos.map(p => `
+        <div class="group relative rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-sm">
+          <div class="aspect-video bg-slate-900 cursor-pointer overflow-hidden" onclick="openLightboxById('${p.id_foto}')">
+            <img src="${p.url_foto}" alt="Bukti" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200" />
+          </div>
+          <div class="p-2 space-y-0.5">
+            <p class="text-[11px] font-bold text-slate-800 truncate">${escapeHtml(p.nama_tugas || 'Kegiatan')}</p>
+            <div class="flex items-center justify-between text-[10px] text-slate-500">
+              <span>${p.ukuran_kb || 0} KB</span>
+              <button type="button" onclick="confirmDeletePhoto('${p.id_foto}')" class="text-rose-600 font-bold hover:underline">Hapus</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function confirmDeletePhoto(idFoto) {
+      showConfirm('Hapus Foto?', 'Foto dokumentasi ini akan dihapus permanen.', async () => {
+        try {
+          if (isSheetsMode()) await apiPost({ action: 'deleteFoto', id_foto: idFoto });
+          state.foto = state.foto.filter(p => p.id_foto !== idFoto);
+          saveLocalState();
+          refreshActiveViews();
+          showToast('Foto berhasil dihapus.', 'info');
+        } catch (err) {
+          showToast('Gagal menghapus foto: ' + err.message, 'error');
+        }
+      });
+    }
+
+    // --- TAB M: REKAP & MATRIKS ---
+    function computeMuridStats(idMurid) {
+      const reps = state.laporan.filter(r => r.id_murid === idMurid);
+      const photos = state.foto.filter(p => p.id_murid === idMurid);
+      let bintang = 0, cek = 0, udzur = 0, tidak = 0;
+      const daysSet = new Set();
+      reps.forEach(r => {
+        if (!r.status) return;
+        daysSet.add(r.tanggal);
+        if (r.status === 'bintang') bintang++;
+        else if (r.status === 'cek') cek++;
+        else if (r.status === 'udzur') udzur++;
+        else if (r.status === 'tidak') tidak++;
+      });
+      const total = bintang + cek + udzur + tidak;
+      const independencePct = total > 0 ? Math.round((bintang / total) * 100) : 0;
+      return { reps, photos, bintang, cek, udzur, tidak, total, reportedDays: daysSet.size, photoCount: photos.length, independencePct };
+    }
+
+    function buildMatrixTableHtml(m, reps) {
+      const tasks = getMuridTasksList(m);
+      const head = `
+        <thead>
+          <tr class="bg-emerald-50 text-emerald-950">
+            <th class="p-2 border border-slate-200 text-left min-w-[140px] sticky left-0 bg-emerald-50 z-10">Jenis Tugas</th>
+            ${HOLIDAY_DATES.map(d => `<th class="p-1.5 border border-slate-200 text-center min-w-[34px]"><div class="text-[10px] font-extrabold">${d.num}</div><div class="text-[9px] font-semibold text-slate-500">${d.mon}</div></th>`).join('')}
+          </tr>
+        </thead>
+      `;
+      const body = `
+        <tbody>
+          ${tasks.map(t => `
+            <tr class="hover:bg-slate-50">
+              <td class="p-2 border border-slate-200 font-bold text-slate-800 sticky left-0 bg-white">${t.num}. ${escapeHtml(t.name)}</td>
+              ${HOLIDAY_DATES.map(d => {
+                const rep = reps.find(r => r.tanggal === d.iso && Number(r.nomor_tugas) === t.num);
+                const sym = rep && rep.status && STATUS_META[rep.status] ? STATUS_META[rep.status].symbol : '';
+                return `<td class="p-1.5 border border-slate-200 text-center text-sm font-bold">${sym}</td>`;
+              }).join('')}
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
+      return head + body;
+    }
+
+    function renderParentTabM(m) {
+      const st = computeMuridStats(m.id_murid);
+      document.getElementById('parent-independence-badge').textContent = `${st.independencePct}% Mandiri`;
+      document.getElementById('parent-independence-bar').style.width = `${st.independencePct}%`;
+
+      document.getElementById('parent-recap-stats').innerHTML = `
+        <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-center">
+          <p class="text-xl font-extrabold text-amber-700">${st.bintang}</p>
+          <p class="text-[11px] font-bold text-amber-900">🌟 Mandiri</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+          <p class="text-xl font-extrabold text-emerald-700">${st.cek}</p>
+          <p class="text-[11px] font-bold text-emerald-900">✓ Diingatkan</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200 text-center">
+          <p class="text-xl font-extrabold text-sky-700">${st.udzur}</p>
+          <p class="text-[11px] font-bold text-sky-900">U Berhalangan</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-center">
+          <p class="text-xl font-extrabold text-rose-700">${st.tidak}</p>
+          <p class="text-[11px] font-bold text-rose-900">– Tidak</p>
+        </div>
+      `;
+
+      document.getElementById('parent-matrix-table').innerHTML = buildMatrixTableHtml(m, st.reps);
+      document.getElementById('parent-gallery-total').textContent = `${st.photos.length} Foto`;
+      const gal = document.getElementById('parent-photo-gallery');
+      if (st.photos.length === 0) {
+        gal.innerHTML = `<p class="col-span-full text-xs text-slate-400 italic py-6 text-center">Belum ada foto bukti diunggah.</p>`;
+      } else {
+        gal.innerHTML = st.photos.map(p => {
+          const dObj = HOLIDAY_DATES.find(d => d.iso === p.tanggal);
+          return `
+            <div class="group rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-sm">
+              <div class="aspect-video bg-slate-900 cursor-pointer overflow-hidden" onclick="openLightboxById('${p.id_foto}')">
+                <img src="${p.url_foto}" alt="Bukti" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200" />
+              </div>
+              <div class="p-2.5 space-y-1">
+                <p class="text-[11px] font-extrabold text-slate-800 truncate">${escapeHtml(p.nama_tugas || 'Kegiatan')}</p>
+                <div class="flex items-center justify-between text-[10px] text-slate-500">
+                  <span>${dObj ? dObj.full : p.tanggal}</span>
+                  <button type="button" onclick="confirmDeletePhoto('${p.id_foto}')" class="text-rose-600 font-bold hover:underline">Hapus</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    // --- TAB C: CATATAN & TANDA TANGAN ---
+    function initSignaturePad() {
+      sigCanvas = document.getElementById('signature-canvas');
+      if (!sigCanvas) return;
+      sigCtx = sigCanvas.getContext('2d');
+
+      const getPos = (e) => {
+        const rect = sigCanvas.getBoundingClientRect();
+        const t = e.touches ? e.touches[0] : e;
+        return { x: t.clientX - rect.left, y: t.clientY - rect.top };
+      };
+
+      const start = (e) => {
+        e.preventDefault();
+        sigDrawing = true;
+        sigHasStrokes = true;
+        const p = getPos(e);
+        sigCtx.beginPath();
+        sigCtx.moveTo(p.x, p.y);
+      };
+      const move = (e) => {
+        if (!sigDrawing) return;
+        e.preventDefault();
+        const p = getPos(e);
+        sigCtx.lineWidth = 2.5;
+        sigCtx.lineCap = 'round';
+        sigCtx.strokeStyle = '#0F172A';
+        sigCtx.lineTo(p.x, p.y);
+        sigCtx.stroke();
+      };
+      const end = () => { sigDrawing = false; };
+
+      sigCanvas.addEventListener('mousedown', start);
+      sigCanvas.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', end);
+      sigCanvas.addEventListener('touchstart', start, { passive: false });
+      sigCanvas.addEventListener('touchmove', move, { passive: false });
+      window.addEventListener('touchend', end);
+    }
+
+    function resizeSignatureCanvas() {
+      if (!sigCanvas) return;
+      const ratio = window.devicePixelRatio || 1;
+      const rect = sigCanvas.getBoundingClientRect();
+      if (rect.width === 0) return;
+      sigCanvas.width = rect.width * ratio;
+      sigCanvas.height = rect.height * ratio;
+      sigCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      sigHasStrokes = false;
+    }
+
+    function clearSignaturePad() {
+      if (!sigCanvas || !sigCtx) return;
+      sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
+      sigHasStrokes = false;
+    }
+
+    function renderParentTabC(m) {
+      document.getElementById('parent-reflection-note').value = m.catatan_ortu || '';
+      const prevBox = document.getElementById('saved-signature-preview');
+      const prevImg = document.getElementById('saved-signature-img');
+      if (m.ttd_url) {
+        prevImg.src = m.ttd_url;
+        prevBox.classList.remove('hidden');
+      } else {
+        prevBox.classList.add('hidden');
+      }
+    }
+
+    async function saveReflectionAndSignature() {
+      const m = getActiveMurid();
+      if (!m) return;
+      const catatan_ortu = document.getElementById('parent-reflection-note').value.trim();
+      const ttd_base64 = sigHasStrokes ? sigCanvas.toDataURL('image/png') : '';
+
+      const btn = document.getElementById('btn-save-note');
+      btn.disabled = true; btn.textContent = 'Menyimpan...';
+      try {
+        let finalTtdUrl = m.ttd_url || '';
+        if (isSheetsMode()) {
+          const res = await apiPost({ action: 'saveCatatan', id_murid: m.id_murid, catatan_ortu, ttd_base64 });
+          if (res.ttd_url) finalTtdUrl = res.ttd_url;
+        } else if (ttd_base64) {
+          finalTtdUrl = ttd_base64;
+        }
+        m.catatan_ortu = catatan_ortu;
+        m.ttd_url = finalTtdUrl;
+        m.updated_at = new Date().toISOString();
+        saveLocalState();
+        clearSignaturePad();
+        renderParentTabC(m);
+        showToast('Catatan & tanda tangan berhasil disimpan!', 'success');
+      } catch (err) {
+        showToast('Gagal menyimpan catatan: ' + err.message, 'error');
+      } finally {
+        btn.disabled = false; btn.textContent = 'Simpan Catatan & Tanda Tangan';
+      }
+    }
+
+    // --- LIGHTBOX ---
+    function openLightboxById(idFoto) {
+      const p = state.foto.find(x => x.id_foto === idFoto);
+      if (!p) return;
+      const m = state.murid.find(x => x.id_murid === p.id_murid);
+      const kLabel = KELAS_META[p.kelas || m?.kelas || '6A']?.full || 'Kelas 6A (Ikhwan)';
+      document.getElementById('lightbox-title').textContent = `${m ? m.nama_murid : 'Murid'} (${kLabel}) — ${p.nama_tugas || 'Kegiatan'}`;
+      document.getElementById('lightbox-meta').textContent = `${p.waktu_foto || p.tanggal} • ${p.lokasi || '-'}`;
+      document.getElementById('lightbox-img').src = p.url_foto;
+      document.getElementById('lightbox-modal').classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox-modal').classList.add('hidden');
+    }
+
+    // =========================================================
+    // 7. TUTOR / GURU AUTH & SCOPED DASHBOARD (6A / 6B)
+    // =========================================================
+    function selectTutorRole(role) {
+      document.getElementById('tutor-role-input').value = role;
+      const styles = {
+        '6A': { active: 'border-sky-500 bg-sky-50 shadow-sm', idle: 'border-slate-200 bg-white hover:border-sky-300' },
+        '6B': { active: 'border-rose-500 bg-rose-50 shadow-sm', idle: 'border-slate-200 bg-white hover:border-rose-300' }
+      };
+      ['6A', '6B'].forEach(r => {
+        document.getElementById(`role-card-${r}`).className = `p-4 rounded-2xl border-2 text-left transition ${r === role ? styles[r].active : styles[r].idle}`;
+      });
+    }
+
+    async function handleTutorLogin(e) {
+      e.preventDefault();
+      const role = document.getElementById('tutor-role-input').value || '6A';
+      const pin = document.getElementById('tutor-pin-input').value.trim();
+      const btn = document.getElementById('btn-tutor-login');
+      btn.disabled = true; btn.textContent = 'Memverifikasi...';
+      try {
+        let valid = false;
+        if (isSheetsMode()) {
+          try {
+            const res = await apiPost({ action: 'verifyPin', role, pin });
+            valid = Boolean(res && res.ok);
+          } catch (_) {
+            const expected = role === '6A' ? state.pengaturan.pin_tutor_6a : state.pengaturan.pin_tutor_6b;
+            valid = pin === String(expected);
+          }
+        } else {
+          const expected = role === '6A' ? state.pengaturan.pin_tutor_6a : state.pengaturan.pin_tutor_6b;
+          valid = pin === String(expected);
+        }
+        if (!valid) throw new Error('PIN tidak sesuai.');
+        tutorRole = role;
+        document.getElementById('tutor-pin-input').value = '';
+        showToast('Berhasil masuk Dasbor Tutor / Guru!', 'success');
+        navigateTo('tutor');
+      } catch (err) {
+        showToast(err.message || 'PIN tidak sesuai.', 'error');
+      } finally {
+        btn.disabled = false; btn.textContent = 'Masuk Dasbor Tutor / Guru';
+      }
+    }
+
+    function logoutTutor() {
+      tutorRole = null;
+      navigateTo('landing');
+    }
+
+    function getEffectiveClassScope() {
+      return tutorRole === '6B' ? '6B' : '6A';
+    }
+
+    function getScopedMuridList() {
+      const scope = getEffectiveClassScope();
+      return state.murid.filter(m => (m.kelas || '6A') === scope);
+    }
+
+    function switchTutorTab(tab) {
+      currentTutorTab = tab;
+      ['murid', 'harian', 'galeri'].forEach(t => {
+        const active = t === tab;
+        document.getElementById(`ttab-${t}`).className = active
+          ? 'shrink-0 px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-teal-700 text-white shadow-sm transition'
+          : 'shrink-0 px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition';
+        document.getElementById(`tcontent-${t}`).classList.toggle('hidden', !active);
+      });
+      renderTutorDashboard();
+    }
+
+    function renderTutorDashboard() {
+      const roleBadge = document.getElementById('tutor-role-badge');
+      if (tutorRole === '6A') roleBadge.innerHTML = `<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-sky-100 text-sky-800 border border-sky-200">Tutor Kelas 6A (Ikhwan)</span>`;
+      else roleBadge.innerHTML = `<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-rose-100 text-rose-800 border border-rose-200">Tutor Kelas 6B (Akhwat)</span>`;
+
+      const scopedMurid = getScopedMuridList();
+      const scopedIds = new Set(scopedMurid.map(m => m.id_murid));
+      const scopedLaporan = state.laporan.filter(r => scopedIds.has(r.id_murid));
+      const scopedFoto = state.foto.filter(p => scopedIds.has(p.id_murid));
+
+      let totalActivities = 0, totalBintang = 0;
+      scopedLaporan.forEach(r => {
+        if (r.status) { totalActivities++; if (r.status === 'bintang') totalBintang++; }
+      });
+      const avgPct = totalActivities > 0 ? Math.round((totalBintang / totalActivities) * 100) : 0;
+
+      document.getElementById('stat-total-murid').textContent = scopedMurid.length;
+      document.getElementById('stat-total-reports').textContent = totalActivities;
+      document.getElementById('stat-avg-independence').textContent = `${avgPct}%`;
+      document.getElementById('stat-total-photos').textContent = scopedFoto.length;
+
+      const localMode = !isSheetsMode();
+      document.getElementById('btn-load-demo').classList.toggle('hidden', !localMode);
+      const hasDemo = localMode && state.murid.some(m => String(m.id_murid).startsWith('DEMO_'));
+      document.getElementById('btn-delete-demo').classList.toggle('hidden', !hasDemo);
+
+      if (currentTutorTab === 'murid') renderTutorMuridTable();
+      else if (currentTutorTab === 'harian') renderTutorDailyView();
+      else renderTutorGalleryView();
+    }
+
+    function renderTutorMuridTable() {
+      const q = (document.getElementById('tutor-search-input').value || '').trim().toLowerCase();
+      const list = getScopedMuridList().filter(m =>
+        !q ||
+        String(m.nama_murid || '').toLowerCase().includes(q) ||
+        String(m.nama_ortu || '').toLowerCase().includes(q)
+      );
+      const tbody = document.getElementById('tutor-murid-tbody');
+
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-xs text-slate-400 italic">Belum ada data murid di kelas ini.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(m => {
+        const st = computeMuridStats(m.id_murid);
+        return `
+          <tr class="hover:bg-slate-50/80 transition">
+            <td class="py-3.5 px-4">
+              <p class="font-extrabold text-slate-900">${escapeHtml(m.nama_murid)}</p>
+              <div class="mt-0.5">${getKelasBadgeHtml(m.kelas || '6A')}</div>
+            </td>
+            <td class="py-3.5 px-3 text-slate-600 font-medium">${escapeHtml(m.nama_ortu)}</td>
+            <td class="py-3.5 px-3 text-center whitespace-nowrap">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold">
+                <span class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-800">🌟${st.bintang}</span>
+                <span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-800">✓${st.cek}</span>
+                <span class="px-1.5 py-0.5 rounded bg-sky-50 text-sky-800">U${st.udzur}</span>
+                <span class="px-1.5 py-0.5 rounded bg-rose-50 text-rose-800">–${st.tidak}</span>
+              </span>
+            </td>
+            <td class="py-3.5 px-3 text-center">
+              <div class="inline-flex flex-col items-center gap-1">
+                <span class="text-xs font-extrabold text-emerald-800">${st.independencePct}%</span>
+                <div class="w-16 h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                  <div class="h-full bg-emerald-500 rounded-full" style="width:${st.independencePct}%"></div>
+                </div>
+              </div>
+            </td>
+            <td class="py-3.5 px-3 text-center whitespace-nowrap text-xs font-bold">
+              <span class="px-2 py-0.5 rounded-full bg-sky-50 text-sky-800">📸 ${st.photoCount}</span>
+              <span class="ml-1 px-2 py-0.5 rounded-full ${m.ttd_url ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-400'}">${m.ttd_url ? '✓ TTD' : 'Belum TTD'}</span>
+            </td>
+            <td class="py-3.5 px-4 text-right whitespace-nowrap">
+              <button onclick="openDetailModal('${m.id_murid}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-teal-50 text-teal-800 hover:bg-teal-100 border border-teal-200 transition">Detail / PDF</button>
+              <button onclick="confirmDeleteMurid('${m.id_murid}', '${escapeHtml(m.nama_murid)}')" class="ml-1 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200 transition">Hapus</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function confirmDeleteMurid(idMurid, nama) {
+      showConfirm('Hapus Data Murid?', `Semua laporan dan foto milik ${nama} akan dihapus permanen.`, async () => {
+        try {
+          if (isSheetsMode()) await apiPost({ action: 'deleteMurid', id_murid: idMurid });
+          state.murid = state.murid.filter(m => m.id_murid !== idMurid);
+          state.laporan = state.laporan.filter(r => r.id_murid !== idMurid);
+          state.foto = state.foto.filter(p => p.id_murid !== idMurid);
+          saveLocalState();
+          renderTutorDashboard();
+          showToast('Data murid berhasil dihapus.', 'info');
+        } catch (err) {
+          showToast('Gagal menghapus murid: ' + err.message, 'error');
+        }
+      });
+    }
+
+    function selectTutorDate(iso) {
+      selectedTutorDate = iso;
+      renderTutorDailyView();
+    }
+
+    function renderTutorDailyView() {
+      const dObj = HOLIDAY_DATES.find(d => d.iso === selectedTutorDate) || HOLIDAY_DATES[0];
+      document.getElementById('tutor-selected-date-label').textContent = dObj.full;
+
+      const scopedMurid = getScopedMuridList();
+      const scopedIds = new Set(scopedMurid.map(m => m.id_murid));
+
+      document.getElementById('tutor-date-pills').innerHTML = HOLIDAY_DATES.map(d => {
+        const isSel = d.iso === selectedTutorDate;
+        const count = state.laporan.filter(r => scopedIds.has(r.id_murid) && r.tanggal === d.iso && r.status).length;
+        return `
+          <button type="button" onclick="selectTutorDate('${d.iso}')" class="shrink-0 w-14 py-2 rounded-2xl border text-center transition ${isSel ? 'bg-teal-700 text-white border-teal-700 shadow-md scale-105' : 'bg-white text-slate-700 border-slate-200 hover:border-teal-300'}">
+            <p class="text-[10px] font-bold ${isSel ? 'text-teal-100' : 'text-slate-400'}">${d.day}</p>
+            <p class="text-sm font-extrabold leading-tight">${d.num}</p>
+            <p class="text-[10px] font-semibold ${isSel ? 'text-amber-200' : 'text-slate-500'}">${d.mon}</p>
+            <span class="inline-block w-1.5 h-1.5 rounded-full mt-0.5 ${count > 0 ? (isSel ? 'bg-amber-300' : 'bg-teal-500') : 'bg-transparent'}"></span>
+          </button>
+        `;
+      }).join('');
+
+      const container = document.getElementById('tutor-daily-cards');
+      if (scopedMurid.length === 0) {
+        container.innerHTML = `<p class="col-span-full text-xs text-slate-400 italic py-8 text-center">Belum ada murid terdaftar di kelas ini.</p>`;
+        return;
+      }
+
+      container.innerHTML = scopedMurid.map(m => {
+        const tasks = getMuridTasksList(m);
+        const dayReps = state.laporan.filter(r => r.id_murid === m.id_murid && r.tanggal === selectedTutorDate);
+        const dayPhotos = state.foto.filter(p => p.id_murid === m.id_murid && p.tanggal === selectedTutorDate);
+        const note = dayReps.find(r => r.catatan_harian)?.catatan_harian || '';
+        const hasAny = dayReps.some(r => r.status) || dayPhotos.length > 0;
+
+        return `
+          <div class="p-4 rounded-2xl bg-white border ${hasAny ? 'border-emerald-200' : 'border-slate-200 opacity-80'} shadow-sm space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="text-sm font-extrabold text-slate-900">${escapeHtml(m.nama_murid)}</p>
+                <p class="text-[11px] text-slate-500">${escapeHtml(m.nama_ortu)}</p>
+              </div>
+              <span class="text-[10px] font-bold px-2.5 py-1 rounded-full ${hasAny ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-500'}">
+                ${hasAny ? 'Sudah Lapor' : 'Belum Lapor'}
+              </span>
+            </div>
+            <div class="space-y-1.5">
+              ${tasks.map(t => {
+                const rep = dayReps.find(r => Number(r.nomor_tugas) === t.num);
+                const meta = rep && rep.status ? STATUS_META[rep.status] : null;
+                return `
+                  <div class="flex items-center justify-between text-xs bg-slate-50 px-3 py-1.5 rounded-xl">
+                    <span class="font-medium text-slate-700 truncate pr-2">${t.num}. ${escapeHtml(t.name)}</span>
+                    <span class="shrink-0 font-bold px-2 py-0.5 rounded-lg text-[11px] ${meta ? meta.cls : 'text-slate-400'}">
+                      ${meta ? meta.symbol + ' ' + meta.label : '—'}
+                    </span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+            ${note ? `<p class="text-xs text-slate-600 bg-amber-50/70 px-3 py-2 rounded-xl border border-amber-100 italic">"${escapeHtml(note)}"</p>` : ''}
+            ${dayPhotos.length > 0 ? `
+              <div class="flex gap-2 overflow-x-auto pt-1">
+                ${dayPhotos.map(p => `<img src="${p.url_foto}" onclick="openLightboxById('${p.id_foto}')" class="w-16 h-12 object-cover rounded-lg border border-slate-200 cursor-pointer shrink-0 hover:opacity-90" />`).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTutorGalleryView() {
+      const scopedMurid = getScopedMuridList();
+      const scopedIds = new Set(scopedMurid.map(m => m.id_murid));
+
+      const selMurid = document.getElementById('tutor-gallery-filter-murid');
+      const selDate = document.getElementById('tutor-gallery-filter-date');
+      const curM = selMurid.value || 'ALL';
+      const curD = selDate.value || 'ALL';
+
+      selMurid.innerHTML = '<option value="ALL">Semua Murid</option>' +
+        scopedMurid.map(m => `<option value="${m.id_murid}">${escapeHtml(m.nama_murid)}</option>`).join('');
+      selMurid.value = scopedMurid.some(m => m.id_murid === curM) ? curM : 'ALL';
+
+      selDate.innerHTML = '<option value="ALL">Semua Tanggal</option>' +
+        HOLIDAY_DATES.map(d => `<option value="${d.iso}">${d.full}</option>`).join('');
+      selDate.value = HOLIDAY_DATES.some(d => d.iso === curD) ? curD : 'ALL';
+
+      const photos = state.foto.filter(p =>
+        scopedIds.has(p.id_murid) &&
+        (selMurid.value === 'ALL' || p.id_murid === selMurid.value) &&
+        (selDate.value === 'ALL' || p.tanggal === selDate.value)
+      );
+      document.getElementById('tutor-gallery-count').textContent = `${photos.length} Foto`;
+      const grid = document.getElementById('tutor-photo-gallery');
+
+      if (photos.length === 0) {
+        grid.innerHTML = `<p class="col-span-full text-xs text-slate-400 italic py-8 text-center">Belum ada foto dokumentasi sesuai filter.</p>`;
+        return;
+      }
+
+      grid.innerHTML = photos.map(p => {
+        const m = scopedMurid.find(x => x.id_murid === p.id_murid);
+        const dObj = HOLIDAY_DATES.find(d => d.iso === p.tanggal);
+        return `
+          <div class="group rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-sm cursor-pointer" onclick="openLightboxById('${p.id_foto}')">
+            <div class="aspect-video bg-slate-900 overflow-hidden">
+              <img src="${p.url_foto}" alt="Foto" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200" />
+            </div>
+            <div class="p-2.5 space-y-1">
+              <div class="flex items-center justify-between gap-1">
+                <p class="text-[11px] font-extrabold text-slate-900 truncate">${escapeHtml(m ? m.nama_murid : 'Murid')}</p>
+                ${getKelasBadgeHtml(p.kelas || m?.kelas || '6A')}
+              </div>
+              <p class="text-[11px] font-semibold text-emerald-800 truncate">${dObj ? `${dObj.num} ${dObj.mon}` : p.tanggal} • ${escapeHtml(p.nama_tugas || '')}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- MODAL DETAIL MURID (PRINTABLE) ---
+    function openDetailModal(idMurid) {
+      const m = state.murid.find(x => x.id_murid === idMurid);
+      if (!m) return;
+      const st = computeMuridStats(m.id_murid);
+      const tasks = getMuridTasksList(m);
+      const kFull = KELAS_META[m.kelas || '6A']?.full || 'Kelas 6A (Ikhwan)';
+
+      document.getElementById('print-area').innerHTML = `
+        <div class="text-center border-b-2 border-emerald-700 pb-4">
+          <p class="text-xs font-extrabold text-emerald-700 uppercase tracking-widest">PKBM TUNAS ILMU</p>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 uppercase tracking-wide mt-0.5">Lembar Kesepakatan & Pantauan</h2>
+          <p class="text-sm font-extrabold text-emerald-800">LATIHAN KEMANDIRIAN KELAS 6</p>
+          <p class="text-xs text-slate-500 mt-0.5">Periode: ${escapeHtml(state.pengaturan?.periode || '18 Desember 2026 – 3 Januari 2027')}</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm bg-slate-50 p-4 rounded-2xl border border-slate-200">
+          <p><span class="text-slate-500">Nama Murid:</span> <strong class="text-slate-900">${escapeHtml(m.nama_murid)}</strong></p>
+          <p><span class="text-slate-500">Kelas:</span> <strong class="text-slate-900">${kFull}</strong></p>
+          <p><span class="text-slate-500">Nama Orang Tua / Wali:</span> <strong class="text-slate-900">${escapeHtml(m.nama_ortu)}</strong></p>
+          <p><span class="text-slate-500">Rekap:</span> <strong>🌟 ${st.bintang} | ✓ ${st.cek} | U ${st.udzur} | – ${st.tidak} (${st.independencePct}% Mandiri)</strong></p>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="text-sm font-extrabold text-slate-900">A. Kesepakatan Tugas</h4>
+          <table class="w-full text-xs border-collapse border border-slate-300">
+            <thead>
+              <tr class="bg-emerald-50 text-emerald-900">
+                <th class="p-2 border border-slate-300 w-10 text-center">No</th>
+                <th class="p-2 border border-slate-300 text-left">Jenis Tugas</th>
+                <th class="p-2 border border-slate-300 text-left">Target Pelaksanaan</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${tasks.map(t => `
+                <tr>
+                  <td class="p-2 border border-slate-300 text-center">${t.num}</td>
+                  <td class="p-2 border border-slate-300 font-semibold">${escapeHtml(t.name)}</td>
+                  <td class="p-2 border border-slate-300">${escapeHtml(t.target)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="text-sm font-extrabold text-slate-900">B. Pantauan Pelaksanaan (18 Des 2026 – 3 Jan 2027)</h4>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border-collapse">${buildMatrixTableHtml(m, st.reps)}</table>
+          </div>
+          <p class="text-[10px] text-slate-500">Keterangan: 🌟 = Mandiri tanpa diingatkan | ✓ = Setelah diingatkan | U = Berhalangan | – = Tidak mengerjakan</p>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="text-sm font-extrabold text-slate-900">C. Catatan Orang Tua & Tanda Tangan</h4>
+          <div class="p-4 rounded-2xl border border-slate-300 bg-white min-h-[70px] text-xs sm:text-sm text-slate-700">
+            ${m.catatan_ortu ? escapeHtml(m.catatan_ortu) : '<span class="italic text-slate-400">Belum ada catatan dari orang tua.</span>'}
+          </div>
+          <div class="flex justify-end pt-3">
+            <div class="text-center w-52">
+              <p class="text-xs text-slate-600 mb-2">Tanda tangan Orang Tua / Wali,</p>
+              ${m.ttd_url
+                ? `<img src="${m.ttd_url}" alt="TTD" class="h-20 mx-auto object-contain mb-1" />`
+                : `<div class="h-16 border-b border-dashed border-slate-300 mb-2"></div>`
+              }
+              <p class="text-xs font-extrabold text-slate-800">(${escapeHtml(m.nama_ortu)})</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-2 pt-3 border-t border-slate-200">
+          <h4 class="text-sm font-extrabold text-slate-900">Lampiran Foto Dokumentasi (${st.photos.length} Foto)</h4>
+          ${st.photos.length === 0
+            ? '<p class="text-xs italic text-slate-400">Belum ada foto bukti diunggah.</p>'
+            : `<div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                ${st.photos.map(p => {
+                  const dObj = HOLIDAY_DATES.find(d => d.iso === p.tanggal);
+                  return `
+                    <div class="border border-slate-200 rounded-xl overflow-hidden cursor-pointer" onclick="openLightboxById('${p.id_foto}')">
+                      <img src="${p.url_foto}" alt="Bukti" class="w-full h-32 object-cover" />
+                      <div class="p-1.5 bg-slate-50 text-[10px] font-bold text-slate-700 truncate">${dObj ? dObj.full : p.tanggal} • ${escapeHtml(p.nama_tugas || '')}</div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>`
+          }
+        </div>
+      `;
+      document.getElementById('detail-modal').classList.remove('hidden');
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detail-modal').classList.add('hidden');
+    }
+
+    // --- EXPORT CSV ---
+    function exportSummaryCSV() {
+      const list = getScopedMuridList();
+      if (list.length === 0) { showToast('Belum ada data murid untuk diekspor.', 'info'); return; }
+      const headers = ['Nama Murid', 'Kelas', 'Nama Orang Tua', 'Hari Terlapor', 'Total Bintang', 'Total Centang', 'Total U', 'Total Strip', 'Total Foto', 'Kemandirian (%)', 'Catatan Orang Tua'];
+      const rows = list.map(m => {
+        const st = computeMuridStats(m.id_murid);
+        const kLabel = KELAS_META[m.kelas || '6A']?.full || 'Kelas 6A (Ikhwan)';
+        return [
+          `"${(m.nama_murid || '').replace(/"/g, '""')}"`,
+          `"${kLabel}"`,
+          `"${(m.nama_ortu || '').replace(/"/g, '""')}"`,
+          st.reportedDays, st.bintang, st.cek, st.udzur, st.tidak, st.photoCount, st.independencePct,
+          `"${(m.catatan_ortu || '').replace(/"/g, '""')}"`
+        ].join(',');
+      });
+      const scope = getEffectiveClassScope();
+      const blob = new Blob(['\uFEFF' + [headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `Rekap_Kemandirian_Kelas_${scope}.csv`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('File CSV berhasil diunduh!', 'success');
+    }
+
+    // --- DEMO DATA (LOCAL MODE) ---
+    function createDemoPhotoDataUrl(childName, kelasLabel, taskLabel, dateText, locText) {
+      const c = document.createElement('canvas');
+      c.width = 640; c.height = 420;
+      const ctx = c.getContext('2d');
+      const isAkhwat = kelasLabel.includes('6B');
+      const grad = ctx.createLinearGradient(0, 0, 640, 420);
+      grad.addColorStop(0, isAkhwat ? '#FCE7F3' : '#E0F2FE');
+      grad.addColorStop(1, '#FEF3C7');
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, 640, 420);
+      ctx.fillStyle = '#065F46'; ctx.font = 'bold 22px "Plus Jakarta Sans", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('Dokumentasi Kegiatan (Contoh)', 320, 165);
+      ctx.font = '600 18px "Plus Jakarta Sans", sans-serif'; ctx.fillStyle = isAkhwat ? '#BE123C' : '#0369A1';
+      ctx.fillText(taskLabel, 320, 205);
+      ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(15, 23, 42, 0.86)'; ctx.fillRect(0, 330, 640, 90);
+      ctx.fillStyle = isAkhwat ? '#F43F5E' : '#0EA5E9'; ctx.fillRect(0, 330, 6, 90);
+      ctx.fillStyle = '#FDE68A'; ctx.font = 'bold 14px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(`PKBM Tunas Ilmu • ${childName} (${kelasLabel})`, 16, 356);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = '600 12px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(`Tugas: ${taskLabel}`, 16, 378);
+      ctx.fillStyle = '#CBD5E1'; ctx.fillText(`${dateText}  |  ${locText}`, 16, 398);
+      return c.toDataURL('image/jpeg', 0.65);
+    }
+
+    function loadDemoData() {
+      if (isSheetsMode()) { showToast('Data demo hanya untuk Mode Lokal.', 'info'); return; }
+      const now = new Date().toISOString();
+      const demoMurid = [
+        { id_murid: 'DEMO_6A_1', nama_murid: 'Ahmad Fauzan', kelas: '6A', nama_ortu: 'Bapak Budi Santoso', pin: '1111', tugas_1: 'Merapikan tempat tidur', target_1: 'Setiap pagi', tugas_2: 'Mencuci piring sendiri', target_2: 'Setelah makan', tugas_3: 'Menyapu halaman', target_3: '3 kali sepekan', catatan_ortu: 'Alhamdulillah Fauzan semakin mandiri merapikan kamar setiap pagi.', ttd_url: '', updated_at: now },
+        { id_murid: 'DEMO_6A_2', nama_murid: 'Zaid Al-Fatih', kelas: '6A', nama_ortu: 'Bapak Hendra Wijaya', pin: '1112', tugas_1: 'Merapikan tempat tidur', target_1: 'Setiap pagi', tugas_2: 'Melipat pakaian sendiri', target_2: '3 kali sepekan', tugas_3: '', target_3: '', catatan_ortu: 'Zaid mulai terbiasa melipat baju sendiri.', ttd_url: '', updated_at: now },
+        { id_murid: 'DEMO_6B_1', nama_murid: 'Aisyah Humaira', kelas: '6B', nama_ortu: 'Ibu Siti Aminah', pin: '2221', tugas_1: 'Merapikan tempat tidur', target_1: 'Setiap pagi', tugas_2: 'Mencuci piring sendiri', target_2: 'Setelah makan', tugas_3: 'Melipat pakaian sendiri', target_3: '3 kali sepekan', catatan_ortu: 'MasyaAllah Aisyah sangat rajin dan tanpa diingatkan.', ttd_url: '', updated_at: now },
+        { id_murid: 'DEMO_6B_2', nama_murid: 'Fatimah Az-Zahra', kelas: '6B', nama_ortu: 'Ibu Nurul Hidayah', pin: '2222', tugas_1: 'Merapikan tempat tidur', target_1: 'Setiap pagi', tugas_2: 'Menyapu ruang keluarga', target_2: 'Setiap sore', tugas_3: '', target_3: '', catatan_ortu: 'Fatimah semakin bertanggung jawab di rumah.', ttd_url: '', updated_at: now }
+      ];
+      const demoLaporan = [
+        { id_laporan: 'DEMO_6A_1_2026-12-18_1', id_murid: 'DEMO_6A_1', tanggal: '2026-12-18', nomor_tugas: 1, status: 'bintang', catatan_harian: 'Berjalan lancar.', updated_at: now },
+        { id_laporan: 'DEMO_6A_1_2026-12-18_2', id_murid: 'DEMO_6A_1', tanggal: '2026-12-18', nomor_tugas: 2, status: 'bintang', catatan_harian: 'Berjalan lancar.', updated_at: now },
+        { id_laporan: 'DEMO_6A_2_2026-12-18_1', id_murid: 'DEMO_6A_2', tanggal: '2026-12-18', nomor_tugas: 1, status: 'cek', catatan_harian: 'Perlu diingatkan sekali.', updated_at: now },
+        { id_laporan: 'DEMO_6B_1_2026-12-18_1', id_murid: 'DEMO_6B_1', tanggal: '2026-12-18', nomor_tugas: 1, status: 'bintang', catatan_harian: 'Sangat semangat!', updated_at: now },
+        { id_laporan: 'DEMO_6B_1_2026-12-18_2', id_murid: 'DEMO_6B_1', tanggal: '2026-12-18', nomor_tugas: 2, status: 'bintang', catatan_harian: 'Sangat semangat!', updated_at: now },
+        { id_laporan: 'DEMO_6B_2_2026-12-18_1', id_murid: 'DEMO_6B_2', tanggal: '2026-12-18', nomor_tugas: 1, status: 'bintang', catatan_harian: 'Mandiri.', updated_at: now }
+      ];
+      const demoFoto = [
+        { id_foto: 'DEMO_F1', id_murid: 'DEMO_6A_1', kelas: '6A', tanggal: '2026-12-18', nomor_tugas: 1, nama_tugas: 'Merapikan tempat tidur', waktu_foto: '18 Des 2026, 06:15 WIB', lokasi: 'Purbalingga, Jawa Tengah', file_id: 'local', url_foto: createDemoPhotoDataUrl('Ahmad Fauzan', 'Kelas 6A (Ikhwan)', 'Merapikan tempat tidur', '18 Des 2026, 06:15 WIB', 'Purbalingga, Jawa Tengah'), ukuran_kb: 44, created_at: now },
+        { id_foto: 'DEMO_F2', id_murid: 'DEMO_6B_1', kelas: '6B', tanggal: '2026-12-18', nomor_tugas: 2, nama_tugas: 'Mencuci piring sendiri', waktu_foto: '18 Des 2026, 07:30 WIB', lokasi: 'Purbalingga, Jawa Tengah', file_id: 'local', url_foto: createDemoPhotoDataUrl('Aisyah Humaira', 'Kelas 6B (Akhwat)', 'Mencuci piring sendiri', '18 Des 2026, 07:30 WIB', 'Purbalingga, Jawa Tengah'), ukuran_kb: 41, created_at: now }
+      ];
+      demoMurid.forEach(m => { if (!state.murid.some(x => x.id_murid === m.id_murid)) state.murid.push(m); });
+      demoLaporan.forEach(r => { if (!state.laporan.some(x => x.id_laporan === r.id_laporan)) state.laporan.push(r); });
+      demoFoto.forEach(f => { if (!state.foto.some(x => x.id_foto === f.id_foto)) state.foto.push(f); });
+      saveLocalState();
+      refreshActiveViews();
+      showToast('Data contoh 6A Ikhwan & 6B Akhwat berhasil dimuat!', 'success');
+    }
+
+    function confirmDeleteDemoData() {
+      showConfirm('Hapus Data Demo?', 'Semua data berlabel DEMO akan dihapus dari penyimpanan lokal.', () => {
+        state.murid = state.murid.filter(m => !String(m.id_murid).startsWith('DEMO_'));
+        state.laporan = state.laporan.filter(r => !String(r.id_murid).startsWith('DEMO_'));
+        state.foto = state.foto.filter(f => !String(f.id_murid).startsWith('DEMO_'));
+        saveLocalState();
+        refreshActiveViews();
+        showToast('Data demo berhasil dihapus.', 'info');
+      });
+    }
+
+    // =========================================================
+    // 8. BOOTSTRAP
+    // =========================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      initSignaturePad();
+      syncAllData(false);
+    });
+  </script>
+</body>
+</html>
